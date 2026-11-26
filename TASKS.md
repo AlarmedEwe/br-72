@@ -21,58 +21,58 @@ Tarefas que exigem acesso externo à internet, julgamento estético/licenciament
 
 ```mermaid
 flowchart LR
-    subgraph E0["ETAPA 0: Contratos & Briefing (Paralela)"]
-        T01["T0.1 Agente Scout\nLista de Assets"]
-        T02["T0.2 Agente Arquitetura\nContratos, Pastas & project.godot"]
-    end
+	subgraph E0["ETAPA 0: Contratos & Briefing (Paralela)"]
+		T01["T0.1 Agente Scout\nLista de Assets"]
+		T02["T0.2 Agente Arquitetura\nContratos, Pastas & project.godot"]
+	end
 
-    subgraph E1["ETAPA 1: Curadoria Humana (Assíncrona)"]
-        TH1["T1.H1 Humano/PO\nDownload & Curadoria 3D/2D/Áudio"]
-        TH2["T1.H2 Humano/PO\nDownload & Validação de Fontes"]
-    end
+	subgraph E1["ETAPA 1: Curadoria Humana (Assíncrona)"]
+		TH1["T1.H1 Humano/PO\nDownload & Curadoria 3D/2D/Áudio"]
+		TH2["T1.H2 Humano/PO\nDownload & Validação de Fontes"]
+	end
 
-    subgraph E2["ETAPA 2: Core & Sistemas (6 Trilhas Paralelas)"]
-        T2A["2A: Tempo & Eventos"]
-        T2B["2B: Logística D0 & Lojas"]
-        T2C["2C: Vitais & Estresse"]
-        T2D["2D: Utilidades Domésticas"]
-        T2E["2E: i18n CSV & Tema"]
-        T2F["2F: AudioManager & Shaders"]
-    end
+	subgraph E2["ETAPA 2: Core & Sistemas (6 Trilhas Paralelas)"]
+		T2A["2A: Tempo & Eventos"]
+		T2B["2B: Logística D0 & Lojas"]
+		T2C["2C: Vitais & Estresse"]
+		T2D["2D: Utilidades Domésticas"]
+		T2E["2E: i18n CSV & Tema"]
+		T2F["2F: AudioManager & Shaders"]
+	end
 
-    subgraph E3["ETAPA 3: Cenas Isoladas & UI (3 Trilhas Paralelas)"]
-        T3A["3A: Player, Inventário & Interativos"]
-        T3B["3B: Casa Greybox, Câmera 640x360 & NavMesh"]
-        T3C["3C: HUD, Menu Carro & Telas UI (Hi-DPI)"]
-    end
+	subgraph E3["ETAPA 3: Cenas Isoladas & UI (3 Trilhas Paralelas)"]
+		T3A["3A: Player, Inventário & Interativos"]
+		T3B["3B: Casa Greybox, Câmera 640x360 & NavMesh"]
+		T3C["3C: HUD, Menu Carro & Telas UI (Hi-DPI)"]
+	end
 
-    subgraph E4["ETAPA 4: Asset Pass (5 Trilhas Paralelas)"]
-        T41A["4.1a Cenário 3D Final"]
-        T41B["4.1b Props & Player 3D Final"]
-        T42["4.2 Fontes Multi-Escrita"]
-        T43["4.3 Ícones 2D & Texturas"]
-        T44["4.4 Áudio Real & Legendas"]
-    end
+	subgraph E4["ETAPA 4: Asset Pass (5 Trilhas Paralelas)"]
+		T41A["4.1a Cenário 3D Final"]
+		T41B["4.1b Props & Player 3D Final"]
+		T42["4.2 Fontes Multi-Escrita"]
+		T43["4.3 Ícones 2D & Texturas"]
+		T44["4.4 Áudio Real & Legendas"]
+	end
 
-    subgraph E5["ETAPA 5: Integração & QA (Agentes)"]
-        T51["T5.1 Integração Main.tscn"]
-        T52["T5.2 Testes Headless & Auditoria i18n"]
-        T53["T5.3 Simulação Balanceamento 72h"]
-    end
+	subgraph E5["ETAPA 5: Integração & QA (Agentes)"]
+		T51["T5.1 Integração Main.tscn"]
+		T52["T5.2 Testes Headless & Auditoria i18n"]
+		T53["T5.3 Simulação Balanceamento 72h"]
+	end
 
-    T01 --> TH1
-    T01 --> TH2
-    T02 --> E2
-    T02 --> E3
+	T01 --> TH1
+	T01 --> TH2
+	T02 --> E2
+	T02 --> E3
 
-    E2 --> E4
-    E3 --> E4
-    TH1 --> T41A & T41B & T43 & T44
-    TH2 --> T42
+	E2 --> E4
+	E3 --> E4
+	TH1 --> T41A & T41B & T43 & T44
+	TH2 --> T42
 
-    E4 --> T51
-    T51 --> T52
-    T51 --> T53
+	E4 --> T51
+	T51 --> T52
+	T51 --> T53
 ```
 
 ---
@@ -111,28 +111,28 @@ flowchart LR
 ### ETAPA 0 — Contratos Arquiteturais & Briefing de Curadoria
 *Objetivo: Criar o mapa de compras de assets para o humano e travar todas as assinaturas de código/pastas para que as Etapas 2 e 3 rodem em paralelo sem retrabalho.*
 
-- [ ] **T0.1** `[MUST]` `[AGENTE-SCOUT]` **Gerar Manifesto Completo e Lista de Curadoria de Assets**
+- [x] **T0.1** `[MUST]` `[AGENTE-SCOUT]` **Gerar Manifesto Completo e Lista de Curadoria de Assets**
   * **Dependências:** Nenhuma *(inicia em paralelo com `T0.2`)*.
   * **Escopo de Escrita:** `docs/ASSETS_MANIFEST.md`
   * **Descrição:** Mapear todos os assets necessários pelo GDD com orçamento técnico para `GL Compatibility` + `640x360 Nearest`, formatos recomendados (`.glb`, `.ogg`/`.wav`, `.png`, `.ttf`/`.otf`), licenças aceitas (`CC0`, `CC-BY`, `OFL`), termos de pesquisa sugeridos (Kenney, Quaternius, Poly Pizza, Freesound, Google Fonts) e pasta exata de destino:
-    * **3D Casa & Mobília Interior Paulista:** Paredes/piso, garagem, carro popular (porta-malas separável), filtro de barro paulista, botijão P13, fogão 4 bocas, geladeira, garrafão 20L, balde 15L, caixa de mantimentos, rádio a pilha, vela, sofá, cama, pia/torneira, janelas/portas, telha/goteira, lona preta, varanda + lago + portão.
-    * **2D / UI:** Ícones de todos os itens dos 5 comércios, ícones dos 5 vitais, textura prancheta/painel automotivo.
-    * **Fontes Multi-Alfabeto:** Fonte primária estilizada (Latim) + fallbacks obrigatórios (`Noto Sans` Cirílico, `Noto Sans Devanagari`, `Noto Sans CJK JP/SC`, `Noto Sans Arabic`).
-    * **Áudio / SFX / Rádio:** Alarme SMS Defesa Civil, sirenes distantes, ronco/rodagem do carro na expedição, chuva fraca/torrencial, rajadas de vento, trovões, estática de rádio, 3-4 vinhetas faladas/simuladas em PT-BR atmosférico + faixa musical suave, batidas na porta da varanda, fogo do fogão/fósforo, água enchendo/filtrando, porta da geladeira, passos em piso frio/madeira.
+	* **3D Casa & Mobília Interior Paulista:** Paredes/piso, garagem, carro popular (porta-malas separável), filtro de barro paulista, botijão P13, fogão 4 bocas, geladeira, garrafão 20L, balde 15L, caixa de mantimentos, rádio a pilha, vela, sofá, cama, pia/torneira, janelas/portas, telha/goteira, lona preta, varanda + lago + portão.
+	* **2D / UI:** Ícones de todos os itens dos 5 comércios, ícones dos 5 vitais, textura prancheta/painel automotivo.
+	* **Fontes Multi-Alfabeto:** Fonte primária estilizada (Latim) + fallbacks obrigatórios (`Noto Sans` Cirílico, `Noto Sans Devanagari`, `Noto Sans CJK JP/SC`, `Noto Sans Arabic`).
+	* **Áudio / SFX / Rádio:** Alarme SMS Defesa Civil, sirenes distantes, ronco/rodagem do carro na expedição, chuva fraca/torrencial, rajadas de vento, trovões, estática de rádio, 3-4 vinhetas faladas/simuladas em PT-BR atmosférico + faixa musical suave, batidas na porta da varanda, fogo do fogão/fósforo, água enchendo/filtrando, porta da geladeira, passos em piso frio/madeira.
   * **DoD (Aceite):** `docs/ASSETS_MANIFEST.md` publicado com tabela checklist, colunas de Status/Licença/Caminho Destino e instruções simples para entrega ao Humano.
 
-- [ ] **T0.2** `[MUST]` `[AGENTE-ARQUITETURA]` **Bootstrap do Projeto Godot 4.6, Esquemas de `Resource` & Contratos de Sinais**
+- [x] **T0.2** `[MUST]` `[AGENTE-ARQUITETURA]` **Bootstrap do Projeto Godot 4.6, Esquemas de `Resource` & Contratos de Sinais**
   * **Dependências:** Nenhuma *(inicia em paralelo com `T0.1`)*.
   * **Escopo de Escrita:** `project.godot`, `docs/CONTRACTS.md`, `scripts/resources/{item_data,store_data,store_item,car_cargo,container_data}.gd`, `scripts/autoloads/{game_manager,time_manager,shopping_manager,event_manager,localization_manager,ui_manager,audio_manager}.gd` (stubs com assinaturas e sinais completos).
   * **Descrição:**
-    * Criar estrutura de diretórios padrão (`res://scripts/`, `res://resources/`, `res://scenes/`, `res://ui/`, `res://assets/`, `res://localization/`, `res://shaders/`, `res://tests/`).
-    * Implementar os 5 `Resource` exatos da Seção 8.2 do GDD garantindo que textos armazenem apenas chaves `i18n` resolvidas via `tr()`:
-      * `ItemData`: incluindo `is_perishable`, `is_dry_food`, `temp_restore`, `fatigue_restore` e `special_tag` (`"CURES_INJURY"`, `"REPAIRS_GAS_REGULATOR"`, `"PURIFIES_WATER"`, `"SEALS_LEAK"`).
-      * `StoreData` (com `open_minute`, `close_minute` e `is_open_at(hour, minute)` para suportar `08:30` e `16:30`), `StoreItem` e `CarCargo`.
-      * `ContainerData`: com `enum LiquidType { EMPTY, CLEAN_WATER, DIRTY_WATER, BOILED_WATER }`, `capacity_liters`, `current_liters`, `is_heavy`, `is_full()` e `is_potable()`.
-    * Criar stubs com **contratos de sinais e métodos públicos** dos 7 Autoloads e registrá-los uma única vez em `project.godot`.
-    * Validar/configurar `project.godot`: InputMap (`move_interact`, `cancel_close`, `pause_status`), camadas de física Jolt (Player, World, Interactable), e garantir que `TextServerAdvanced` (ICU + HarfBuzz) permaneça ativo.
-    * Documentar todos os contratos de sinais, assinaturas e convenção de prefixos de chaves `i18n` (`UI_*`, `ITEM_*`, `STORE_*`, `DIALOG_*`, `RADIO_*`, `EVENT_*`, `GAMEOVER_*`) em `docs/CONTRACTS.md` para permitir que UI e localização trabalhem em paralelo.
+	* Criar estrutura de diretórios padrão (`res://scripts/`, `res://resources/`, `res://scenes/`, `res://ui/`, `res://assets/`, `res://localization/`, `res://shaders/`, `res://tests/`).
+	* Implementar os 5 `Resource` exatos da Seção 8.2 do GDD garantindo que textos armazenem apenas chaves `i18n` resolvidas via `tr()`:
+	  * `ItemData`: incluindo `is_perishable`, `is_dry_food`, `temp_restore`, `fatigue_restore` e `special_tag` (`"CURES_INJURY"`, `"REPAIRS_GAS_REGULATOR"`, `"PURIFIES_WATER"`, `"SEALS_LEAK"`).
+	  * `StoreData` (com `open_minute`, `close_minute` e `is_open_at(hour, minute)` para suportar `08:30` e `16:30`), `StoreItem` e `CarCargo`.
+	  * `ContainerData`: com `enum LiquidType { EMPTY, CLEAN_WATER, DIRTY_WATER, BOILED_WATER }`, `capacity_liters`, `current_liters`, `is_heavy`, `is_full()` e `is_potable()`.
+	* Criar stubs com **contratos de sinais e métodos públicos** dos 7 Autoloads e registrá-los uma única vez em `project.godot`.
+	* Validar/configurar `project.godot`: InputMap (`move_interact`, `cancel_close`, `pause_status`), camadas de física Jolt (Player, World, Interactable), e garantir que `TextServerAdvanced` (ICU + HarfBuzz) permaneça ativo.
+	* Documentar todos os contratos de sinais, assinaturas e convenção de prefixos de chaves `i18n` (`UI_*`, `ITEM_*`, `STORE_*`, `DIALOG_*`, `RADIO_*`, `EVENT_*`, `GAMEOVER_*`) em `docs/CONTRACTS.md` para permitir que UI e localização trabalhem em paralelo.
   * **DoD (Aceite):** Projeto abre/valida em `godot --headless --quit` sem erros de parse; todos os Autoloads e `Resource` existem com docstrings e contratos congelados.
 
 ---
@@ -144,9 +144,9 @@ flowchart LR
   * **Dependências:** `T0.1`. *(Não bloqueia Etapas 2 e 3; bloqueia apenas `T4.1a`, `T4.1b`, `T4.3` e `T4.4`)*
   * **Escopo de Escrita:** `res://assets/models/**`, `res://assets/icons/**`, `res://assets/audio/**` + atualização de status/licenças em `docs/ASSETS_MANIFEST.md`.
   * **Descrição:**
-    * Revisar a lista fornecida em `docs/ASSETS_MANIFEST.md`.
-    * Pesquisar/baixar os modelos low-poly, ícones e SFX/ambiências da internet validando licença livre/comercial e consistência estética (Brasil interiorano / low-poly lo-fi).
-    * Renomear e depositar nos caminhos exatos especificados no manifesto, marcando `[OK]` ou anotando substituições necessárias.
+	* Revisar a lista fornecida em `docs/ASSETS_MANIFEST.md`.
+	* Pesquisar/baixar os modelos low-poly, ícones e SFX/ambiências da internet validando licença livre/comercial e consistência estética (Brasil interiorano / low-poly lo-fi).
+	* Renomear e depositar nos caminhos exatos especificados no manifesto, marcando `[OK]` ou anotando substituições necessárias.
   * **DoD (Aceite):** Todos os itens `[MUST]` do manifesto presentes nas pastas alvo em formatos suportados pelo Godot 4.6 (`.glb`, `.png`, `.ogg`/`.wav`) com licença registrada.
 
 - [ ] **T1.H2** `[SHOULD]` `[HUMANO-PO]` **Download e Curadoria da Cadeia de Fontes Multi-Alfabeto**
@@ -171,8 +171,8 @@ flowchart LR
   * **Dependências:** `T0.2`. *(Pode rodar em paralelo ou sequência imediata com `T2A.1` dentro da trilha)*
   * **Escopo de Escrita:** `scripts/autoloads/event_manager.gd`, `scripts/autoloads/game_manager.gd`
   * **Descrição:**
-    * Em `GameManager`: máquina de estados (`PHASE_D0_SHOPPING`, `PHASE_72H_SURVIVAL`, `GAME_OVER`, `VICTORY_DEMO`), pausa global, registro de causa de Game Over (chave i18n) e reset limpo de sessão.
-    * Em `EventManager`: tabela horária completa da Seção 7 do GDD (18 marcos: D0 07:00 Despertar/SMS, 08:00 Comércio Local, 08:30 Disk-Gás, 16:30 Fecha Ferragens, 17:00 Fecha Disk-Gás, 19:00 Fecha Mercadinho, 20:00 Fecha Drogaria, 21:00 Encerramento Geral / Fecha Atacadão, D1 01:00 Bloqueio Total, D1 10:00 Queda Luz, D1 14:00 Corte Água, D1 22:00 Vendaval, D2 08:00 Chuva Ácida/Torrencial, D2 16:00 Rádio Truncado, D2 23:00 Transbordamento Lago, D3 07:00 Vultos/Batidas Varanda, D3 18:00 Goteira Sala, D4 01:00 Fim 72h). Garantir disparo único mesmo após saltos rápidos (`advance_minutes_instant` no D0 ou dormir `8.0x`).
+	* Em `GameManager`: máquina de estados (`PHASE_D0_SHOPPING`, `PHASE_72H_SURVIVAL`, `GAME_OVER`, `VICTORY_DEMO`), pausa global, registro de causa de Game Over (chave i18n) e reset limpo de sessão.
+	* Em `EventManager`: tabela horária completa da Seção 7 do GDD (18 marcos: D0 07:00 Despertar/SMS, 08:00 Comércio Local, 08:30 Disk-Gás, 16:30 Fecha Ferragens, 17:00 Fecha Disk-Gás, 19:00 Fecha Mercadinho, 20:00 Fecha Drogaria, 21:00 Encerramento Geral / Fecha Atacadão, D1 01:00 Bloqueio Total, D1 10:00 Queda Luz, D1 14:00 Corte Água, D1 22:00 Vendaval, D2 08:00 Chuva Ácida/Torrencial, D2 16:00 Rádio Truncado, D2 23:00 Transbordamento Lago, D3 07:00 Vultos/Batidas Varanda, D3 18:00 Goteira Sala, D4 01:00 Fim 72h). Garantir disparo único mesmo após saltos rápidos (`advance_minutes_instant` no D0 ou dormir `8.0x`).
   * **DoD (Aceite):** Todos os 18 eventos disparam no horário exato ou imediatamente após salto temporal que ultrapasse seu marco, sem pular nem duplicar eventos.
 
 #### Trilha 2B — Economia, Lojas & Logística do Dia 0 (`AGENTE-LOGISTICA-D0`)
@@ -180,12 +180,12 @@ flowchart LR
   * **Dependências:** `T0.2`. *(Paralela a todas as trilhas)*
   * **Escopo de Escrita:** `resources/items/*.tres`, `resources/stores/*.tres`
   * **Descrição:** Criar recursos `ItemData` (preenchendo `is_perishable`, `is_dry_food`, `temp_restore`, `fatigue_restore`, `special_tag`) e `StoreData`/`StoreItem` (com `open_minute`/`close_minute`) para os 5 comércios (Seção 3.2 do GDD):
-    1. *Mercadinho do Bairro (Seu Geraldo)* (`08:00–19:00`, viagem `40m`, `+20%` preço, fila `5–10m`): mantimentos avulsos, bolachas (`is_dry_food = true`), café (`temp_restore`, `stress_relief`), fósforos, pilhas AA.
-    2. *Atacadão Regional (Rodovia)* (`07:00–21:00`, viagem `120m`, `-30%` preço, fila `20–30m`): fardo água 6x1.5L, arroz 5kg, feijão 5kg, fardo velas, enlatados/perecíveis.
-    3. *Disk-Gás & Galões Valdomiro* (`08:30–17:00`, viagem `60m`, tabelado, fila `15–20m`): Botijão P13 reserva (`28kg`), Garrafão 20L (`21kg`), mangueira e regulador de gás reserva (`special_tag = "REPAIRS_GAS_REGULATOR"`).
-    4. *Drogaria São Pedro* (`08:00–20:00`, viagem `70m`, padrão, fila `10–15m`): pastilhas de cloro (`special_tag = "PURIFIES_WATER"`), calmantes (`-40%` estresse), curativos (`special_tag = "CURES_INJURY"`).
-    5. *Casa do Campo (Ferragens)* (`08:00–16:30`, viagem `80m`, técnica, fila `10m`): balde plástico 15L, lona preta reforçada (`special_tag = "SEALS_LEAK"`), fita isolante, lanterna tática.
-    * *Regra:* Todos os nomes/descrições usam apenas `name_key`/`desc_key` i18n. Ícones ficam `null` ou apontando para textura placeholder até `T4.3`.
+	1. *Mercadinho do Bairro (Seu Geraldo)* (`08:00–19:00`, viagem `40m`, `+20%` preço, fila `5–10m`): mantimentos avulsos, bolachas (`is_dry_food = true`), café (`temp_restore`, `stress_relief`), fósforos, pilhas AA.
+	2. *Atacadão Regional (Rodovia)* (`07:00–21:00`, viagem `120m`, `-30%` preço, fila `20–30m`): fardo água 6x1.5L, arroz 5kg, feijão 5kg, fardo velas, enlatados/perecíveis.
+	3. *Disk-Gás & Galões Valdomiro* (`08:30–17:00`, viagem `60m`, tabelado, fila `15–20m`): Botijão P13 reserva (`28kg`), Garrafão 20L (`21kg`), mangueira e regulador de gás reserva (`special_tag = "REPAIRS_GAS_REGULATOR"`).
+	4. *Drogaria São Pedro* (`08:00–20:00`, viagem `70m`, padrão, fila `10–15m`): pastilhas de cloro (`special_tag = "PURIFIES_WATER"`), calmantes (`-40%` estresse), curativos (`special_tag = "CURES_INJURY"`).
+	5. *Casa do Campo (Ferragens)* (`08:00–16:30`, viagem `80m`, técnica, fila `10m`): balde plástico 15L, lona preta reforçada (`special_tag = "SEALS_LEAK"`), fita isolante, lanterna tática.
+	* *Regra:* Todos os nomes/descrições usam apenas `name_key`/`desc_key` i18n. Ícones ficam `null` ou apontando para textura placeholder até `T4.3`.
   * **DoD (Aceite):** Todos os `.tres` carregam sem erro; pesos, preços, filas, horários com minutos (`08:30`, `16:30`) e tags mecânicas batem 100% com o GDD.
 
 - [ ] **T2B.2** `[MUST]` `[AGENTE-LOGISTICA-D0]` **Implementar `ShoppingManager.gd` & Lógica de Porta-Malas (`CarCargo.gd`)**
@@ -199,20 +199,20 @@ flowchart LR
   * **Dependências:** `T0.2`. *(Paralela a todas as trilhas)*
   * **Escopo de Escrita:** `scripts/systems/survival_vitals.gd`
   * **Descrição:** Modelar os 5 atributos (`0.0` a `100.0`) e estado condicional de ferimento com as taxas da Seção 4 do GDD:
-    * **Sede** (`100%`, `-10%/6h`, agravante comida com `ItemData.is_dry_food`; `<15%` sinaliza visão borrada e `-30%` velocidade; `0%` por `3h` in-game → Game Over).
-    * **Fome** (`100%`, `-10%/12h`, agravante carregar itens pesados; `<20%` dobra ganho de estresse e bloqueia sprint; `0%` → dano vital / Game Over).
-    * **Temperatura** (`100%`, roupa molhada `-5%/min` e frio da madrugada; restaurável via `ItemData.temp_restore`, ex: café quente; `<30%` tremor de tela; `<10%` Hipotermia Game Over).
-    * **Fadiga** (`100%`, `-10%/4h`, agravante `>18h` sem dormir; restaurável por descanso/sono ou `ItemData.fatigue_restore`; `<15%` dispara micro-apagões de `2s`).
-    * **Estresse/Pânico** (`0%`, `+2%/h` no escuro base; `>80%` dispara alucinações/aberração cromática; `100%` por `1h` → Surto Psicótico Game Over).
-    * **Ferimento Leve (`is_injured`):** `-15%` velocidade e `+4%/h` estresse por dor até usar `Curativos` (`special_tag == "CURES_INJURY"`).
+	* **Sede** (`100%`, `-10%/6h`, agravante comida com `ItemData.is_dry_food`; `<15%` sinaliza visão borrada e `-30%` velocidade; `0%` por `3h` in-game → Game Over).
+	* **Fome** (`100%`, `-10%/12h`, agravante carregar itens pesados; `<20%` dobra ganho de estresse e bloqueia sprint; `0%` → dano vital / Game Over).
+	* **Temperatura** (`100%`, roupa molhada `-5%/min` e frio da madrugada; restaurável via `ItemData.temp_restore`, ex: café quente; `<30%` tremor de tela; `<10%` Hipotermia Game Over).
+	* **Fadiga** (`100%`, `-10%/4h`, agravante `>18h` sem dormir; restaurável por descanso/sono ou `ItemData.fatigue_restore`; `<15%` dispara micro-apagões de `2s`).
+	* **Estresse/Pânico** (`0%`, `+2%/h` no escuro base; `>80%` dispara alucinações/aberração cromática; `100%` por `1h` → Surto Psicótico Game Over).
+	* **Ferimento Leve (`is_injured`):** `-15%` velocidade e `+4%/h` estresse por dor até usar `Curativos` (`special_tag == "CURES_INJURY"`).
   * **DoD (Aceite):** Todas as taxas de decaimento reagem ao tempo virtual (`TimeManager`), incluindo durante acelerações `4x`/`8x` e debits do D0 de forma coerente.
 
 - [ ] **T2C.2** `[SHOULD]` `[AGENTE-SOBREVIVENCIA]` **Implementar `StressModifiers.gd` (Fontes de Pânico & Alívio)**
   * **Dependências:** `T2C.1`.
   * **Escopo de Escrita:** `scripts/systems/stress_modifiers.gd`
   * **Descrição:** Integrar fontes dinâmicas da Seção 4.1 consultando `LightingAndBatterySystem.is_room_lit(room_id)`:
-    * `+`: cômodo totalmente escuro (`+5%/h`), vazamento de gás no regulador (`+3%/h`), rádio com óbitos/estática (`+10%`), vendaval em janela destrancada (`+8%`), vultos na varanda (`+15%`), batidas D3 07:00 (`+20%`).
-    * `-`: vela acesa ou lanterna no cômodo (`-4%/h`), café/chá quente (`-25%`), calmante (`-40%`), rádio musical (`-5%/h`), leitura do Álbum de Família/Livro (`-15%` após `10s`), aplicação de curativo (`-5%` conforto), trancar portas/janelas.
+	* `+`: cômodo totalmente escuro (`+5%/h`), vazamento de gás no regulador (`+3%/h`), rádio com óbitos/estática (`+10%`), vendaval em janela destrancada (`+8%`), vultos na varanda (`+15%`), batidas D3 07:00 (`+20%`).
+	* `-`: vela acesa ou lanterna no cômodo (`-4%/h`), café/chá quente (`-25%`), calmante (`-40%`), rádio musical (`-5%/h`), leitura do Álbum de Família/Livro (`-15%` após `10s`), aplicação de curativo (`-5%` conforto), trancar portas/janelas.
   * **DoD (Aceite):** Cada modificador aplica o delta exato e emite sinais para feedback de UI/Áudio/VFX.
 
 #### Trilha 2D — Utilidades Domésticas & Simulação Tátil (`AGENTE-UTILIDADES`)
@@ -348,9 +348,9 @@ flowchart LR
   * **Dependências:** `T0.2`.
   * **Escopo de Escrita:** `ui/components/RadialMenu.tscn`, `scripts/ui/radial_menu.gd`, `ui/menus/StorageTransferUI.tscn`, `scripts/ui/storage_transfer_ui.gd`, `ui/menus/RadioTunerUI.tscn`, `scripts/ui/radio_tuner_ui.gd`, `ui/components/DiegeticDialogBox.tscn`, `scripts/ui/diegetic_dialog_box.gd`
   * **Descrição:**
-    * `RadialMenu`: aparece no clique em `Interactable3D` com opções contextuais (ex: "Beber", "Encher Balde", "Despejar Água Turva", "Abrir") e fecha com RMB.
-    * `StorageTransferUI`: interface de transferência estrita **Inventário do Jogador (`4 Bolsos + 1 Slot de Mãos`) ↔ 1 Contêiner Aberto por vez** (*Porta-Malas* **OU** *Geladeira*, exibindo `Frio Residual %`, **OU** *Despensa*). **Proibido** transferir diretamente entre Porta-Malas ↔ Geladeira/Despensa sem caminhar fisicamente carregando o item na mão (`-25%` velocidade).
-    * `RadioTunerUI`: dial de sintonia entre frequência da Defesa Civil e rádio musical, exibindo legendas localizadas.
+	* `RadialMenu`: aparece no clique em `Interactable3D` com opções contextuais (ex: "Beber", "Encher Balde", "Despejar Água Turva", "Abrir") e fecha com RMB.
+	* `StorageTransferUI`: interface de transferência estrita **Inventário do Jogador (`4 Bolsos + 1 Slot de Mãos`) ↔ 1 Contêiner Aberto por vez** (*Porta-Malas* **OU** *Geladeira*, exibindo `Frio Residual %`, **OU** *Despensa*). **Proibido** transferir diretamente entre Porta-Malas ↔ Geladeira/Despensa sem caminhar fisicamente carregando o item na mão (`-25%` velocidade).
+	* `RadioTunerUI`: dial de sintonia entre frequência da Defesa Civil e rádio musical, exibindo legendas localizadas.
   * **DoD (Aceite):** Todas as telas fecham limpas no RMB, aceitam navegação integral por mouse e `StorageTransferUI` impõe o fluxo físico via mãos/bolsos do jogador.
 
 - [ ] **T3C.4** `[SHOULD]` `[AGENTE-UI-DIEGETICA]` **Telas de Menu Principal, Game Over & Vitória da Demo (com Seletor de Idioma)**
@@ -409,10 +409,10 @@ flowchart LR
   * **Dependências:** `T5.1`. *(Paralela a `T5.3` usando 2 instâncias de `AGENTE-QA`)*
   * **Escopo de Escrita:** `tests/unit/*.gd`, `tests/integration/*.gd`, `tests/i18n_audit.gd`, `tests/run_all.gd`
   * **Descrição:** Criar runner executado via `godot --headless -s res://tests/run_all.gd` cobrindo:
-    1. **Testes D0:** Limite `R$ 650,00`, `100 kg`, horários escalonados das 5 lojas (incluindo `08:30`, `16:30`, `17:00`, `19:00`, `20:00`, `21:00`), soma viagem + fila por item, bloqueio exato às `01:00`, e bloqueio de transferência direta Porta-Malas → Geladeira no `StorageTransferUI`.
-    2. **Testes Timeline:** Disparo dos 18 eventos do D0 ao D4 e emissão de `hour_passed` inclusive com saltos `4x`/`8x` e `advance_minutes_instant`.
-    3. **Testes Utilidades & Vitais:** `ContainerData` + Filtro de barro (`8L`, `1L/15s`), água crua causando desidratação/náusea, geladeira (`-1%/h`, `-8%` abertura), iluminação (`LightingAndBatterySystem`: vela 4h + lanterna + pilhas AA), reparo de regulador P13, tratamento de ferimento leve com curativos, morte por sede `0%` (3h), hipotermia `<10%`, surto `100%` (1h).
-    4. **Auditoria Automática i18n:** Varrer todas as `.tscn` e `.gd` garantindo: zero strings visíveis sem `tr()`, `100%` dos `Label`/`RichTextLabel` com `AUTOWRAP_WORD_SMART`, `LAYOUT_DIRECTION_LOCALE` na UI, e verificação de não-clipping com strings simuladas `+40%`.
+	1. **Testes D0:** Limite `R$ 650,00`, `100 kg`, horários escalonados das 5 lojas (incluindo `08:30`, `16:30`, `17:00`, `19:00`, `20:00`, `21:00`), soma viagem + fila por item, bloqueio exato às `01:00`, e bloqueio de transferência direta Porta-Malas → Geladeira no `StorageTransferUI`.
+	2. **Testes Timeline:** Disparo dos 18 eventos do D0 ao D4 e emissão de `hour_passed` inclusive com saltos `4x`/`8x` e `advance_minutes_instant`.
+	3. **Testes Utilidades & Vitais:** `ContainerData` + Filtro de barro (`8L`, `1L/15s`), água crua causando desidratação/náusea, geladeira (`-1%/h`, `-8%` abertura), iluminação (`LightingAndBatterySystem`: vela 4h + lanterna + pilhas AA), reparo de regulador P13, tratamento de ferimento leve com curativos, morte por sede `0%` (3h), hipotermia `<10%`, surto `100%` (1h).
+	4. **Auditoria Automática i18n:** Varrer todas as `.tscn` e `.gd` garantindo: zero strings visíveis sem `tr()`, `100%` dos `Label`/`RichTextLabel` com `AUTOWRAP_WORD_SMART`, `LAYOUT_DIRECTION_LOCALE` na UI, e verificação de não-clipping com strings simuladas `+40%`.
   * **DoD (Aceite):** 100% dos testes unitários, de integração e auditoria i18n passam com exit code `0`.
 
 - [ ] **T5.3** `[SHOULD]` `[AGENTE-QA]` **Simulador Headless de Balanceamento & Relatório de Curva 72h**
@@ -458,4 +458,3 @@ Uma tarefa só pode ser marcada como concluída (`[x]`) quando:
 | **Lote 3 (Asset Pass)** | `T4.1a`, `T4.1b`, `T4.2`, `T4.3`, `T4.4` | 5 agentes | Curadoria humana (`T1.H1`/`T1.H2`) + Lotes 1 e 2 |
 | **Lote 4 (Integração)** | `T5.1` | 1 agente (ponto único de `Main.tscn`) | Conclusão do Lote 3 |
 | **Lote 5 (QA & Balanço)** | `T5.2` + `T5.3` | 2 agentes | Conclusão de `T5.1` |
-
