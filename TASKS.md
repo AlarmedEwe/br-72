@@ -167,7 +167,7 @@ flowchart LR
   * **Descrição:** Implementar simulação contínua conforme Seções 2.1 e 10.1 do GDD: `REAL_SECONDS_PER_GAME_HOUR = 25.0`, início D0 `07:00` (`D0_START_HOUR = 7`), gatilho da crise D1 `01:00` (`CRISIS_TRIGGER_HOUR = 25`), vitória D4 `01:00` (`TOTAL_GAME_HOURS = 97`). Suportar multiplicadores `1.0x` (ativo), `4.0x` (sofá), `8.0x` (cama), débito instantâneo (`advance_minutes_instant`), emissão garantida do sinal `hour_passed` via loop `while last_emitted_hour < total_hours` (inclusive em saltos rápidos), `day_phase_changed`, `crisis_started`, e formatação localizada `UI_CLOCK_D0` / `UI_CLOCK_ISOLATION` sem concatenação.
   * **DoD (Aceite):** Relógio avança 1h in-game a cada 25s em `1.0x`; emite `hour_passed` a cada hora cruzada; dispara `crisis_started` exatamente em D1 01:00 e vitória em D4 01:00.
 
-- [ ] **T2A.2** `[MUST]` `[AGENTE-TEMPO-EVENTOS]` **Implementar `EventManager.gd` (18 Eventos Cronológicos) & `GameManager.gd`**
+- [x] **T2A.2** `[MUST]` `[AGENTE-TEMPO-EVENTOS]` **Implementar `EventManager.gd` (18 Eventos Cronológicos) & `GameManager.gd`**
   * **Dependências:** `T0.2`. *(Pode rodar em paralelo ou sequência imediata com `T2A.1` dentro da trilha)*
   * **Escopo de Escrita:** `scripts/autoloads/event_manager.gd`, `scripts/autoloads/game_manager.gd`
   * **Descrição:**
@@ -188,7 +188,7 @@ flowchart LR
 	* *Regra:* Todos os nomes/descrições usam apenas `name_key`/`desc_key` i18n. Ícones ficam `null` ou apontando para textura placeholder até `T4.3`.
   * **DoD (Aceite):** Todos os `.tres` carregam sem erro; pesos, preços, filas, horários com minutos (`08:30`, `16:30`) e tags mecânicas batem 100% com o GDD.
 
-- [ ] **T2B.2** `[MUST]` `[AGENTE-LOGISTICA-D0]` **Implementar `ShoppingManager.gd` & Lógica de Porta-Malas (`CarCargo.gd`)**
+- [x] **T2B.2** `[MUST]` `[AGENTE-LOGISTICA-D0]` **Implementar `ShoppingManager.gd` & Lógica de Porta-Malas (`CarCargo.gd`)**
   * **Dependências:** `T0.2`, `T2B.1`.
   * **Escopo de Escrita:** `scripts/autoloads/shopping_manager.gd`, `scripts/resources/car_cargo.gd`
   * **Descrição:** Implementar saldo inicial `R$ 650,00`, validação de abertura da loja pela hora atual do `TimeManager`, cálculo de tempo de expedição (`Viagem + Soma(search_and_queue_time)`), limite rígido do porta-malas (`100.0 kg`), débito financeiro + avanço temporal na confirmação da viagem, geração dos itens no inventário do porta-malas para retirada física, e bloqueio total das expedições após `crisis_started` (D1 01:00).
@@ -207,7 +207,7 @@ flowchart LR
 	* **Ferimento Leve (`is_injured`):** `-15%` velocidade e `+4%/h` estresse por dor até usar `Curativos` (`special_tag == "CURES_INJURY"`).
   * **DoD (Aceite):** Todas as taxas de decaimento reagem ao tempo virtual (`TimeManager`), incluindo durante acelerações `4x`/`8x` e debits do D0 de forma coerente.
 
-- [ ] **T2C.2** `[SHOULD]` `[AGENTE-SOBREVIVENCIA]` **Implementar `StressModifiers.gd` (Fontes de Pânico & Alívio)**
+- [x] **T2C.2** `[SHOULD]` `[AGENTE-SOBREVIVENCIA]` **Implementar `StressModifiers.gd` (Fontes de Pânico & Alívio)**
   * **Dependências:** `T2C.1`.
   * **Escopo de Escrita:** `scripts/systems/stress_modifiers.gd`
   * **Descrição:** Integrar fontes dinâmicas da Seção 4.1 consultando `LightingAndBatterySystem.is_room_lit(room_id)`:
@@ -255,7 +255,7 @@ flowchart LR
     * Implementar `LocalizationManager.gd` com `set_locale()`, `format_currency()` (respeitando `,` vs `.` conforme Seção 10.3) e formatação de unidades métricas.
   * **DoD (Aceite):** `translations.csv` válido (RFC 4180 UTF-8 sem BOM quebrado), zero chaves ausentes entre `pt_BR`, `en` e `es`.
 
-- [ ] **T2E.2** `[SHOULD]` `[AGENTE-I18N]` **Configurar `Theme` Global Elástico & `DiegeticDocumentViewer` (CJK / Devanagari / RTL)**
+- [x] **T2E.2** `[SHOULD]` `[AGENTE-I18N]` **Configurar `Theme` Global Elástico & `DiegeticDocumentViewer` (CJK / Devanagari / RTL)**
   * **Dependências:** `T0.2`, `T2E.1`.
   * **Escopo de Escrita:** `ui/themes/main_theme.tres`, `ui/components/DiegeticDocumentViewer.tscn`, `scripts/ui/diegetic_document_viewer.gd`
   * **Descrição:**
@@ -285,13 +285,13 @@ flowchart LR
 *Objetivo: Construir a cena 3D jogável com volumes greybox e toda a camada de UI em alta resolução desacoplada do `SubViewport 640x360`. **Roda em paralelo à Etapa 2**, conectando-se aos contratos congelados em `T0.2`.*
 
 #### Trilha 3A — Jogador, Inventário Híbrido & Objetos Interativos (`AGENTE-3D-GAMEPLAY`)
-- [ ] **T3A.1** `[MUST]` `[AGENTE-3D-GAMEPLAY]` **Implementar `Player.tscn` (Point & Click via `NavigationAgent3D`)**
+- [x] **T3A.1** `[MUST]` `[AGENTE-3D-GAMEPLAY]` **Implementar `Player.tscn` (Point & Click via `NavigationAgent3D`)**
   * **Dependências:** `T0.2`. *(Paralela às Etapas 2 e 3B/3C)*
   * **Escopo de Escrita:** `scenes/player/Player.tscn`, `scripts/player/player_controller.gd`
   * **Descrição:** Cápsula/boneco greybox 3D com `CharacterBody3D` + `NavigationAgent3D`. LMB no piso movimenta o personagem; LMB em `Interactable3D` navega até a distância de alcance e abre o Menu Contextual Radial; RMB cancela caminho. Aplicar modificadores de velocidade (`-30%` sede crítica, `-25%` segurando item de duas mãos, `-15%` ferimento leve, sem sprint com fome `<20%`) e ponto de acoplamento visual nas mãos para itens volumosos.
   * **DoD (Aceite):** Navegação fluida com desvio de obstáculos e cancelamento instantâneo no RMB.
 
-- [ ] **T3A.2** `[MUST]` `[AGENTE-3D-GAMEPLAY]` **Implementar `HybridInventory.gd` & Base `Interactable3D.gd`**
+- [x] **T3A.2** `[MUST]` `[AGENTE-3D-GAMEPLAY]` **Implementar `HybridInventory.gd` & Base `Interactable3D.gd`**
   * **Dependências:** `T0.2`.
   * **Escopo de Escrita:** `scripts/player/hybrid_inventory.gd`, `scripts/interactables/interactable_3d.gd`
   * **Descrição:**
@@ -299,7 +299,7 @@ flowchart LR
     * `Interactable3D`: detecção de hover/raycast do mouse, contorno/highlight de foco, lista dinâmica de ações contextuais localizada por chaves `i18n`.
   * **DoD (Aceite):** Impossível pegar segundo item pesado com as mãos ocupadas sem soltar/depositar o atual.
 
-- [ ] **T3A.3** `[MUST]` `[AGENTE-3D-GAMEPLAY]` **Criar Cenas Isoladas dos Interativos Domésticos (`interactables/*.tscn`)**
+- [x] **T3A.3** `[MUST]` `[AGENTE-3D-GAMEPLAY]` **Criar Cenas Isoladas dos Interativos Domésticos (`interactables/*.tscn`)**
   * **Dependências:** `T3A.2`.
   * **Escopo de Escrita:** `scenes/interactables/*.tscn`, `scripts/interactables/*.gd`
   * **Descrição:** Criar cenas independentes (com mesh greybox substituível) para:
@@ -308,13 +308,13 @@ flowchart LR
   * **DoD (Aceite):** Cada interativo é uma cena `.tscn` autocontida que emite/chama os respectivos sistemas da Etapa 2 via contrato.
 
 #### Trilha 3B — Level Design Greybox, Câmera 640x360 & Iluminação (`AGENTE-LEVEL-DESIGN`)
-- [ ] **T3B.1** `[MUST]` `[AGENTE-LEVEL-DESIGN]` **Construir Planta Greybox da Casa & Quintal (`HouseWorld.tscn`)**
+- [x] **T3B.1** `[MUST]` `[AGENTE-LEVEL-DESIGN]` **Construir Planta Greybox da Casa & Quintal (`HouseWorld.tscn`)**
   * **Dependências:** `T0.2`. *(Paralela à 3A e 3C)*
   * **Escopo de Escrita:** `scenes/world/HouseWorld.tscn`
   * **Descrição:** Modelar em *CSG/BoxMesh* a residência interiorana isométrica com visibilidade clara (paredes baixas/cutaway): Cozinha, Sala, Quarto, Banheiro, Área de Serviço, Garagem (vaga do carro), Varanda frontal, Quintal externo, Portão de saída (bloqueado às 01:00) e Lago ao fundo. Criar `Marker3D` nomeados para encaixe limpo dos `interactables/*.tscn` na Etapa 5.
   * **DoD (Aceite):** Todos os cômodos da Seção 5 e 7 existem com circulação ampla para evitar travamentos de `NavigationAgent3D`.
 
-- [ ] **T3B.2** `[MUST]` `[AGENTE-LEVEL-DESIGN]` **Configurar Câmera Isométrica, `NavigationRegion3D` & Container `640x360` Nearest**
+- [x] **T3B.2** `[MUST]` `[AGENTE-LEVEL-DESIGN]` **Configurar Câmera Isométrica, `NavigationRegion3D` & Container `640x360` Nearest**
   * **Dependências:** `T3B.1`.
   * **Escopo de Escrita:** `scenes/world/IsometricCameraRig.tscn`, `scripts/world/isometric_camera_rig.gd`, `scenes/world/WorldViewportContainer.tscn`, `scenes/world/HouseWorld.tscn` *(apenas nó `NavigationRegion3D`)*
   * **Descrição:**
@@ -323,7 +323,7 @@ flowchart LR
     * Assar (`bake`) a `NavigationMesh` da casa + garagem + quintal.
   * **DoD (Aceite):** Raycast de clique no mouse acerta exatamente o ponto no piso 3D mesmo em janelas `1920x1080` ou `1280x720` apesar do `SubViewport 640x360`.
 
-- [ ] **T3B.3** `[SHOULD]` `[AGENTE-LEVEL-DESIGN]` **Controlador de Iluminação da Rede, Velas & Subida do Lago 3D**
+- [x] **T3B.3** `[SHOULD]` `[AGENTE-LEVEL-DESIGN]` **Controlador de Iluminação da Rede, Velas & Subida do Lago 3D**
   * **Dependências:** `T3B.1`.
   * **Escopo de Escrita:** `scripts/world/world_lighting_controller.gd`, `scripts/world/weather_3d_controller.gd`, `scenes/world/WeatherEffects.tscn`
   * **Descrição:** Desligar luzes principais da casa no evento D1 10:00 e refletir os estados de `LightingAndBatterySystem` (zonas iluminadas por velas/lanterna vs. breu mínimo), partículas 3D leves de chuva/vendaval no quintal, e `[COULD]` animação do plano d'água do lago subindo até a beira da varanda no D2 23:00.
@@ -332,19 +332,19 @@ flowchart LR
 #### Trilha 3C — UI/UX Desacoplada em Alta Resolução (`AGENTE-UI-DIEGETICA`)
 *Regra Inviolável para todas as tarefas 3C: Nenhum texto literal hardcoded; todo `Label`/`RichTextLabel` usa `autowrap_mode = TextServer.AUTOWRAP_WORD_SMART`; raiz e listas usam `layout_direction = Control.LAYOUT_DIRECTION_LOCALE`; containers elásticos sem largura/altura travadas.*
 
-- [ ] **T3C.1** `[MUST]` `[AGENTE-UI-DIEGETICA]` **Implementar `UIManager.gd`, `HUD.tscn` & Tela de Pausa/Status (`Espaço`)**
+- [x] **T3C.1** `[MUST]` `[AGENTE-UI-DIEGETICA]` **Implementar `UIManager.gd`, `HUD.tscn` & Tela de Pausa/Status (`Espaço`)**
   * **Dependências:** `T0.2`. *(Usa convenção de chaves de `docs/CONTRACTS.md` e tema padrão temporário, rodando em paralelo com `T2E`; validado em `T5.2`)*.
   * **Escopo de Escrita:** `scripts/autoloads/ui_manager.gd`, `ui/hud/HUD.tscn`, `scripts/ui/hud.gd`, `ui/menus/PauseMenu.tscn`, `scripts/ui/pause_menu.gd`
   * **Descrição:** Criar `UILayer` (`CanvasLayer` fora do `SubViewport`) em resolução nativa contendo: Relógio D0/72h, Saldo R$, barras dos 5 status vitais com alertas visuais críticos, barra do Inventário Híbrido (4 bolsos + 1 mão), área de legendas e notificações de SMS/Rádio, e menu de pausa com `Espaço` exibindo resumo detalhado dos vitais e troca rápida de idioma.
   * **DoD (Aceite):** UI permanece perfeitamente nítida enquanto o mundo 3D atrás roda em `640x360 Nearest`; responde imediatamente a `NOTIFICATION_TRANSLATION_CHANGED`.
 
-- [ ] **T3C.2** `[MUST]` `[AGENTE-UI-DIEGETICA]` **Implementar Menu Diegético do Carro (`CarExpeditionMenu.tscn`)**
+- [x] **T3C.2** `[MUST]` `[AGENTE-UI-DIEGETICA]` **Implementar Menu Diegético do Carro (`CarExpeditionMenu.tscn`)**
   * **Dependências:** `T0.2`.
   * **Escopo de Escrita:** `ui/menus/CarExpeditionMenu.tscn`, `scripts/ui/car_expedition_menu.gd`
   * **Descrição:** Construir interface estilo painel/prancheta automotiva fiel ao layout ASCII da Seção 3 do GDD: hora atual, saldo disponível (`LocalizationManager.format_currency`), medidor de porta-malas (`kg / 100 kg`), lista das 5 lojas com estado Aberto/Fechado calculado dinamicamente, carrinho de compras com custo, peso e tempo de fila por item, preview de tempo total da expedição e botões `[CONFIRMAR VIAGEM E COMPRAR]` / `[SAIR DO CARRO]`. Incluir overlay de transição escura ao confirmar viagem.
   * **DoD (Aceite):** Bloqueia adição de item se faltar dinheiro, espaço no porta-malas ou se a loja estiver fechada no horário atual/previsto.
 
-- [ ] **T3C.3** `[MUST]` `[AGENTE-UI-DIEGETICA]` **Menu Contextual Radial, Transferência de Estoque & Sintonizador de Rádio**
+- [x] **T3C.3** `[MUST]` `[AGENTE-UI-DIEGETICA]` **Menu Contextual Radial, Transferência de Estoque & Sintonizador de Rádio**
   * **Dependências:** `T0.2`.
   * **Escopo de Escrita:** `ui/components/RadialMenu.tscn`, `scripts/ui/radial_menu.gd`, `ui/menus/StorageTransferUI.tscn`, `scripts/ui/storage_transfer_ui.gd`, `ui/menus/RadioTunerUI.tscn`, `scripts/ui/radio_tuner_ui.gd`, `ui/components/DiegeticDialogBox.tscn`, `scripts/ui/diegetic_dialog_box.gd`
   * **Descrição:**
@@ -353,7 +353,7 @@ flowchart LR
 	* `RadioTunerUI`: dial de sintonia entre frequência da Defesa Civil e rádio musical, exibindo legendas localizadas.
   * **DoD (Aceite):** Todas as telas fecham limpas no RMB, aceitam navegação integral por mouse e `StorageTransferUI` impõe o fluxo físico via mãos/bolsos do jogador.
 
-- [ ] **T3C.4** `[SHOULD]` `[AGENTE-UI-DIEGETICA]` **Telas de Menu Principal, Game Over & Vitória da Demo (com Seletor de Idioma)**
+- [x] **T3C.4** `[SHOULD]` `[AGENTE-UI-DIEGETICA]` **Telas de Menu Principal, Game Over & Vitória da Demo (com Seletor de Idioma)**
   * **Dependências:** `T0.2`.
   * **Escopo de Escrita:** `ui/menus/MainMenu.tscn`, `scripts/ui/main_menu.gd`, `ui/menus/GameOverScreen.tscn`, `scripts/ui/game_over_screen.gd`, `ui/menus/VictoryDemoScreen.tscn`, `scripts/ui/victory_demo_screen.gd`
   * **Descrição:** Menu inicial com seleção de idioma em tempo real (`pt_BR`, `en`, `es`), botão Iniciar / Créditos / Sair; telas de Game Over exibindo a causa localizada (Sede, Fome, Hipotermia, Surto Psicótico); tela de Vitória da Demo às 72h com o gancho narrativo da sirene e resgate fantasma.

@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/interactables/sofa_interactable.gd" id="1_script"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_greybox"]
+albedo_color = Color(0.42, 0.34, 0.28, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_sofa"]
+material = SubResource("StandardMaterial3D_greybox")
+size = Vector3(2.0, 0.82, 0.88)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_col"]
+size = Vector3(2.05, 0.86, 0.92)
+
+[node name="SofaInteractable" type="StaticBody3D"]
+collision_layer = 4
+script = ExtResource("1_script")
+display_name_key = "ACTION_REST"
+room_id = "living_room"
+interaction_distance = 2.0
+radial_menu_y_offset = 1.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41, 0)
+mesh = SubResource("BoxMesh_sofa")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.43, 0)
+shape = SubResource("BoxShape3D_col")

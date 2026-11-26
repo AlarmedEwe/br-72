@@ -1,0 +1,596 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/pause_menu.gd" id="1_pause"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_modal"]
+bg_color = Color(0.07, 0.08, 0.10, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.36, 0.39, 0.46, 0.85)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_section"]
+bg_color = Color(0.11, 0.12, 0.15, 0.86)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.24, 0.27, 0.33, 0.80)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_badge_alert"]
+bg_color = Color(0.55, 0.12, 0.14, 0.92)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.95, 0.34, 0.34, 0.95)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_badge_info"]
+bg_color = Color(0.14, 0.28, 0.44, 0.92)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.42, 0.68, 0.92, 0.90)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_badge_warn"]
+bg_color = Color(0.46, 0.30, 0.10, 0.92)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.92, 0.66, 0.22, 0.92)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="PauseMenu" type="Control"]
+process_mode = 3
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+layout_direction = 1
+script = ExtResource("1_pause")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.03, 0.04, 0.72)
+
+[node name="CenterMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+layout_direction = 1
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 24
+
+[node name="CenterContainer" type="CenterContainer" parent="CenterMargin"]
+layout_mode = 2
+layout_direction = 1
+
+[node name="MainPanel" type="PanelContainer" parent="CenterMargin/CenterContainer"]
+custom_minimum_size = Vector2(680, 0)
+layout_mode = 2
+layout_direction = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_modal")
+
+[node name="PanelMargin" type="MarginContainer" parent="CenterMargin/CenterContainer/MainPanel"]
+layout_mode = 2
+layout_direction = 1
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 20
+
+[node name="MainVBox" type="VBoxContainer" parent="CenterMargin/CenterContainer/MainPanel/PanelMargin"]
+layout_mode = 2
+layout_direction = 1
+theme_override_constants/separation = 14
+
+[node name="TitleLabel" type="Label" parent="CenterMargin/CenterContainer/MainPanel/PanelMargin/MainVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="HeaderSummaryRow" type="HBoxContainer" parent="CenterMargin/CenterContainer/MainPanel/PanelMargin/MainVBox"]
+layout_mode = 2
+layout_direction = 1
+theme_override_constants/separation = 12
+
+[node name="PauseClockLabel" type="Label" parent="CenterMargin/CenterContainer/MainPanel/PanelMargin/MainVBox/HeaderSummaryRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.95, 0.90, 0.74, 1)
+theme_override_font_sizes/font_size = 15
+autowrap_mode = 3
+
+[node name="PausePhaseLabel" type="Label" parent="CenterMargin/CenterContainer/MainPanel/PanelMargin/MainVBox/HeaderSummaryRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.76, 0.80, 0.86, 1)
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="PauseBalanceLabel" type="Label" parent="CenterMargin/CenterContainer/MainPanel/PanelMargin/MainVBox/HeaderSummaryRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.56, 0.88, 0.58, 1)
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 2
+autowrap_mode = 3
+
+[node name="HeaderSeparator" type="HSeparator" parent="CenterMargin/CenterContainer/MainPanel/PanelMargin/MainVBox"]
+layout_mode = 2
+
+[node name="VitalsSection" type="PanelContainer" parent="CenterMargin/CenterContainer/MainPanel/PanelMargin/MainVBox"]
+layout_mode = 2
+layout_direction = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_section")
+
+[node name="VitalsMargin" type="MarginContainer" parent="CenterMargin/CenterContainer/MainPanel/PanelMargin/MainVBox/VitalsSection"]
+layout_mode = 2
+layout_direction = 1
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 12
+
+[node name="VitalsVBox" type="VBoxContainer" parent="CenterMargin/CenterContainer/MainPanel/PanelMargin/MainVBox/VitalsSection/VitalsMargin"]
+layout_mode = 2
+layout_direction = 1
+theme_override_constants/separation = 8
+
+[node name="ThirstRow" type="HBoxContainer" parent="CenterMargin/CenterContainer/MainPanel/PanelMargin/MainVBox/VitalsSection/VitalsMargin/VitalsVBox"]
+layout_mode = 2
+layout_direction = 1
+theme_override_constants/separation = 10
+
+[node name="PauseThirstNameLabel" type="Label" parent="CenterMargin/CenterContainer/MainPanel/PanelMargin/MainVBox/VitalsSection/VitalsMargin/VitalsVBox/ThirstRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+autowrap_mode = 3
+
+[node name="PauseThirstBar" type="ProgressBar" parent="CenterMargin/CenterContainer/MainPanel/PanelMargin/MainVBox/VitalsSection/VitalsMargin/VitalsVBox/ThirstRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 16)
+layout_mode = 2
+size_flags_vertical = 4
+value = 100.0
+show_percentage = false
+
+[node name="PauseThirstValueLabel" type="Label" parent="CenterMargin/CenterContainer/MainPanel/PanelMargin/MainVBox/VitalsSection/VitalsMargin/VitalsVBox/ThirstRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+autowrap_mode = 3
+
+[node name="PauseThirstCritLabel" type="Label" parent="CenterMargin/CenterContainer/MainPanel/PanelMargin/MainVBox/VitalsSection/VitalsMargin/VitalsVBox/ThirstRow"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(84, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.28, 0.28, 1)
+theme_override_font_sizes/font_size = 12
+autowrap_mode = 3
+
+[node name="HungerRow" type="HBoxContainer" parent="CenterMargin/CenterContainer/MainPanel/PanelMargin/MainVBox/VitalsSection/VitalsMargin/VitalsVBox"]
+layout_mode = 2
+layout_direction = 1
+theme_override_constants/separation = 10
+
+[node name="PauseHungerNameLabel" type="Label" parent="CenterMargin/CenterContainer/MainPanel/PanelMargin/MainVBox/VitalsSection/VitalsMargin/VitalsVBox/HungerRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+autowrap_mode = 3
+
+[node name="PauseHungerBar" type="ProgressBar" parent="CenterMargin/CenterContainer/MainPanel/PanelMargin/MainVBox/VitalsSection/VitalsMargin/VitalsVBox/HungerRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 16)
+layout_mode = 2
+size_flags_vertical = 4
+value = 100.0
+show_percentage = false
+
+[node name="PauseHungerValueLabel" type="Label" parent="CenterMargin/CenterContainer/MainPanel/PanelMargin/MainVBox/VitalsSection/VitalsMargin/VitalsVBox/HungerRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+autowrap_mode = 3
+
+[node name="PauseHungerCritLabel" type="Label" parent="CenterMargin/CenterContainer/MainPanel/PanelMargin/MainVBox/VitalsSection/VitalsMargin/VitalsVBox/HungerRow"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(84, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.28, 0.28, 1)
+theme_override_font_sizes/font_size = 12
+autowrap_mode = 3
+
+[node name="TemperatureRow" type="HBoxContainer" parent="CenterMargin/CenterContainer/MainPanel/PanelMargin/MainVBox/VitalsSection/VitalsMargin/VitalsVBox"]
+layout_mode = 2
+layout_direction = 1
+theme_override_constants/separation = 10
+
+[node name="PauseTempNameLabel" type="Label" parent="CenterMargin/CenterContainer/MainPanel/PanelMargin/MainVBox/VitalsSection/VitalsMargin/VitalsVBox/TemperatureRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+autowrap_mode = 3
+
+[node name="PauseTempBar" type="ProgressBar" parent="CenterMargin/CenterContainer/MainPanel/PanelMargin/MainVBox/VitalsSection/VitalsMargin/VitalsVBox/TemperatureRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 16)
+layout_mode = 2
+size_flags_vertical = 4
+value = 100.0
+show_percentage = false
+
+[node name="PauseTempValueLabel" type="Label" parent="CenterMargin/CenterContainer/MainPanel/PanelMargin/MainVBox/VitalsSection/VitalsMargin/VitalsVBox/TemperatureRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+autowrap_mode = 3
+
+[node name="PauseTempCritLabel" type="Label" parent="CenterMargin/CenterContainer/MainPanel/PanelMargin/MainVBox/VitalsSection/VitalsMargin/VitalsVBox/TemperatureRow"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(84, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.28, 0.28, 1)
+theme_override_font_sizes/font_size = 12
+autowrap_mode = 3
+
+[node name="FatigueRow" type="HBoxContainer" parent="CenterMargin/CenterContainer/MainPanel/PanelMargin/MainVBox/VitalsSection/VitalsMargin/VitalsVBox"]
+layout_mode = 2
+layout_direction = 1
+theme_override_constants/separation = 10
+
+[node name="PauseFatigueNameLabel" type="Label" parent="CenterMargin/CenterContainer/MainPanel/PanelMargin/MainVBox/VitalsSection/VitalsMargin/VitalsVBox/FatigueRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+autowrap_mode = 3
+
+[node name="PauseFatigueBar" type="ProgressBar" parent="CenterMargin/CenterContainer/MainPanel/PanelMargin/MainVBox/VitalsSection/VitalsMargin/VitalsVBox/FatigueRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 16)
+layout_mode = 2
+size_flags_vertical = 4
+value = 100.0
+show_percentage = false
+
+[node name="PauseFatigueValueLabel" type="Label" parent="CenterMargin/CenterContainer/MainPanel/PanelMargin/MainVBox/VitalsSection/VitalsMargin/VitalsVBox/FatigueRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+autowrap_mode = 3
+
+[node name="PauseFatigueCritLabel" type="Label" parent="CenterMargin/CenterContainer/MainPanel/PanelMargin/MainVBox/VitalsSection/VitalsMargin/VitalsVBox/FatigueRow"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(84, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.28, 0.28, 1)
+theme_override_font_sizes/font_size = 12
+autowrap_mode = 3
+
+[node name="StressRow" type="HBoxContainer" parent="CenterMargin/CenterContainer/MainPanel/PanelMargin/MainVBox/VitalsSection/VitalsMargin/VitalsVBox"]
+layout_mode = 2
+layout_direction = 1
+theme_override_constants/separation = 10
+
+[node name="PauseStressNameLabel" type="Label" parent="CenterMargin/CenterContainer/MainPanel/PanelMargin/MainVBox/VitalsSection/VitalsMargin/VitalsVBox/StressRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+autowrap_mode = 3
+
+[node name="PauseStressBar" type="ProgressBar" parent="CenterMargin/CenterContainer/MainPanel/PanelMargin/MainVBox/VitalsSection/VitalsMargin/VitalsVBox/StressRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 16)
+layout_mode = 2
+size_flags_vertical = 4
+show_percentage = false
+
+[node name="PauseStressValueLabel" type="Label" parent="CenterMargin/CenterContainer/MainPanel/PanelMargin/MainVBox/VitalsSection/VitalsMargin/VitalsVBox/StressRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+autowrap_mode = 3
+
+[node name="PauseStressCritLabel" type="Label" parent="CenterMargin/CenterContainer/MainPanel/PanelMargin/MainVBox/VitalsSection/VitalsMargin/VitalsVBox/StressRow"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(84, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.28, 0.28, 1)
+theme_override_font_sizes/font_size = 12
+autowrap_mode = 3
+
+[node name="ConditionsRow" type="HBoxContainer" parent="CenterMargin/CenterContainer/MainPanel/PanelMargin/MainVBox/VitalsSection/VitalsMargin/VitalsVBox"]
+layout_mode = 2
+layout_direction = 1
+theme_override_constants/separation = 8
+
+[node name="PauseInjuredBadge" type="PanelContainer" parent="CenterMargin/CenterContainer/MainPanel/PanelMargin/MainVBox/VitalsSection/VitalsMargin/VitalsVBox/ConditionsRow"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+layout_direction = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_badge_alert")
+
+[node name="Margin" type="MarginContainer" parent="CenterMargin/CenterContainer/MainPanel/PanelMargin/MainVBox/VitalsSection/VitalsMargin/VitalsVBox/ConditionsRow/PauseInjuredBadge"]
+layout_mode = 2
+layout_direction = 1
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 4
+
+[node name="PauseInjuredLabel" type="Label" parent="CenterMargin/CenterContainer/MainPanel/PanelMargin/MainVBox/VitalsSection/VitalsMargin/VitalsVBox/ConditionsRow/PauseInjuredBadge/Margin"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="PauseWetBadge" type="PanelContainer" parent="CenterMargin/CenterContainer/MainPanel/PanelMargin/MainVBox/VitalsSection/VitalsMargin/VitalsVBox/ConditionsRow"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+layout_direction = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_badge_info")
+
+[node name="Margin" type="MarginContainer" parent="CenterMargin/CenterContainer/MainPanel/PanelMargin/MainVBox/VitalsSection/VitalsMargin/VitalsVBox/ConditionsRow/PauseWetBadge"]
+layout_mode = 2
+layout_direction = 1
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 4
+
+[node name="PauseWetLabel" type="Label" parent="CenterMargin/CenterContainer/MainPanel/PanelMargin/MainVBox/VitalsSection/VitalsMargin/VitalsVBox/ConditionsRow/PauseWetBadge/Margin"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="PauseHeavyBadge" type="PanelContainer" parent="CenterMargin/CenterContainer/MainPanel/PanelMargin/MainVBox/VitalsSection/VitalsMargin/VitalsVBox/ConditionsRow"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+layout_direction = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_badge_warn")
+
+[node name="Margin" type="MarginContainer" parent="CenterMargin/CenterContainer/MainPanel/PanelMargin/MainVBox/VitalsSection/VitalsMargin/VitalsVBox/ConditionsRow/PauseHeavyBadge"]
+layout_mode = 2
+layout_direction = 1
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 4
+
+[node name="PauseHeavyLabel" type="Label" parent="CenterMargin/CenterContainer/MainPanel/PanelMargin/MainVBox/VitalsSection/VitalsMargin/VitalsVBox/ConditionsRow/PauseHeavyBadge/Margin"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="UtilitiesSection" type="PanelContainer" parent="CenterMargin/CenterContainer/MainPanel/PanelMargin/MainVBox"]
+layout_mode = 2
+layout_direction = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_section")
+
+[node name="UtilitiesMargin" type="MarginContainer" parent="CenterMargin/CenterContainer/MainPanel/PanelMargin/MainVBox/UtilitiesSection"]
+layout_mode = 2
+layout_direction = 1
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 10
+
+[node name="UtilitiesGrid" type="GridContainer" parent="CenterMargin/CenterContainer/MainPanel/PanelMargin/MainVBox/UtilitiesSection/UtilitiesMargin"]
+layout_mode = 2
+layout_direction = 1
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 6
+columns = 2
+
+[node name="PausePowerLabel" type="Label" parent="CenterMargin/CenterContainer/MainPanel/PanelMargin/MainVBox/UtilitiesSection/UtilitiesMargin/UtilitiesGrid"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 3
+
+[node name="PauseWaterLabel" type="Label" parent="CenterMargin/CenterContainer/MainPanel/PanelMargin/MainVBox/UtilitiesSection/UtilitiesMargin/UtilitiesGrid"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 3
+
+[node name="PauseRoofTankLabel" type="Label" parent="CenterMargin/CenterContainer/MainPanel/PanelMargin/MainVBox/UtilitiesSection/UtilitiesMargin/UtilitiesGrid"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 3
+
+[node name="PauseFridgeLabel" type="Label" parent="CenterMargin/CenterContainer/MainPanel/PanelMargin/MainVBox/UtilitiesSection/UtilitiesMargin/UtilitiesGrid"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 3
+
+[node name="PauseGasLabel" type="Label" parent="CenterMargin/CenterContainer/MainPanel/PanelMargin/MainVBox/UtilitiesSection/UtilitiesMargin/UtilitiesGrid"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 3
+
+[node name="PauseGasLeakLabel" type="Label" parent="CenterMargin/CenterContainer/MainPanel/PanelMargin/MainVBox/UtilitiesSection/UtilitiesMargin/UtilitiesGrid"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.96, 0.30, 0.30, 1)
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 3
+
+[node name="PauseFlashlightLabel" type="Label" parent="CenterMargin/CenterContainer/MainPanel/PanelMargin/MainVBox/UtilitiesSection/UtilitiesMargin/UtilitiesGrid"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 3
+
+[node name="PauseRadioLabel" type="Label" parent="CenterMargin/CenterContainer/MainPanel/PanelMargin/MainVBox/UtilitiesSection/UtilitiesMargin/UtilitiesGrid"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 3
+
+[node name="PausePhoneLabel" type="Label" parent="CenterMargin/CenterContainer/MainPanel/PanelMargin/MainVBox/UtilitiesSection/UtilitiesMargin/UtilitiesGrid"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 3
+
+[node name="LanguageRow" type="HBoxContainer" parent="CenterMargin/CenterContainer/MainPanel/PanelMargin/MainVBox"]
+layout_mode = 2
+layout_direction = 1
+theme_override_constants/separation = 10
+
+[node name="LanguageTitleLabel" type="Label" parent="CenterMargin/CenterContainer/MainPanel/PanelMargin/MainVBox/LanguageRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 14
+autowrap_mode = 3
+
+[node name="LangPtButton" type="Button" parent="CenterMargin/CenterContainer/MainPanel/PanelMargin/MainVBox/LanguageRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(140, 36)
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+
+[node name="LangEnButton" type="Button" parent="CenterMargin/CenterContainer/MainPanel/PanelMargin/MainVBox/LanguageRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 36)
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+
+[node name="LangEsButton" type="Button" parent="CenterMargin/CenterContainer/MainPanel/PanelMargin/MainVBox/LanguageRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 36)
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+
+[node name="FooterSeparator" type="HSeparator" parent="CenterMargin/CenterContainer/MainPanel/PanelMargin/MainVBox"]
+layout_mode = 2
+
+[node name="ActionsRow" type="HBoxContainer" parent="CenterMargin/CenterContainer/MainPanel/PanelMargin/MainVBox"]
+layout_mode = 2
+layout_direction = 1
+theme_override_constants/separation = 12
+
+[node name="ResumeButton" type="Button" parent="CenterMargin/CenterContainer/MainPanel/PanelMargin/MainVBox/ActionsRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RestartButton" type="Button" parent="CenterMargin/CenterContainer/MainPanel/PanelMargin/MainVBox/ActionsRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MainMenuButton" type="Button" parent="CenterMargin/CenterContainer/MainPanel/PanelMargin/MainVBox/ActionsRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ControlsHintLabel" type="Label" parent="CenterMargin/CenterContainer/MainPanel/PanelMargin/MainVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.68, 0.72, 0.78, 1)
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+autowrap_mode = 3

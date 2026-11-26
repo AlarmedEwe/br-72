@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/interactables/family_album_interactable.gd" id="1_script"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_greybox"]
+albedo_color = Color(0.45, 0.18, 0.2, 1)
+roughness = 0.85
+
+[sub_resource type="BoxMesh" id="BoxMesh_album"]
+material = SubResource("StandardMaterial3D_greybox")
+size = Vector3(0.34, 0.06, 0.26)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_col"]
+size = Vector3(0.42, 0.24, 0.34)
+
+[node name="FamilyAlbumInteractable" type="StaticBody3D"]
+collision_layer = 4
+script = ExtResource("1_script")
+display_name_key = "ACTION_READ_ALBUM"
+room_id = "living_room"
+interaction_distance = 1.6
+radial_menu_y_offset = 0.45
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+mesh = SubResource("BoxMesh_album")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
+shape = SubResource("BoxShape3D_col")

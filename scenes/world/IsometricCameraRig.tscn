@@ -1,0 +1,17 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/isometric_camera_rig.gd" id="1_cam_rig"]
+
+[node name="IsometricCameraRig" type="Node3D"]
+script = ExtResource("1_cam_rig")
+
+[node name="CameraPivot" type="Node3D" parent="."]
+transform = Transform3D(0.819152, -0.331151, 0.468325, 0, 0.816501, 0.577345, -0.573576, -0.472933, 0.668838, 0, 0, 0)
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 28)
+projection = 1
+current = true
+size = 13.0
+near = 0.05
+far = 120.0

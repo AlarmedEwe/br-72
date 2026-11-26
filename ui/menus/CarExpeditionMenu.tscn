@@ -1,0 +1,589 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/car_expedition_menu.gd" id="1_script"]
+[ext_resource type="Shader" path="res://shaders/windshield_rain.gdshader" id="2_rain_shader"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rain"]
+shader = ExtResource("2_rain_shader")
+shader_parameter/rain_intensity = 0.0
+shader_parameter/rain_speed = 0.95
+shader_parameter/wind_slant = 0.14
+shader_parameter/drop_scale = 11.0
+shader_parameter/drop_color = Color(0.76, 0.84, 0.92, 0.55)
+shader_parameter/mist_color = Color(0.12, 0.16, 0.22, 0.26)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dashboard"]
+bg_color = Color(0.09, 0.105, 0.125, 0.97)
+border_width_left = 2
+border_width_top = 3
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.78, 0.64, 0.37, 0.92)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_size = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_header"]
+bg_color = Color(0.125, 0.145, 0.175, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.32, 0.36, 0.42, 0.85)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_clock_badge"]
+bg_color = Color(0.06, 0.08, 0.09, 0.98)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.82, 0.67, 0.36, 0.9)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+content_margin_left = 12.0
+content_margin_top = 6.0
+content_margin_right = 12.0
+content_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cart_summary"]
+bg_color = Color(0.11, 0.125, 0.15, 0.92)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.35, 0.38, 0.42, 0.8)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_footer"]
+bg_color = Color(0.12, 0.135, 0.16, 0.96)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.35, 0.39, 0.44, 0.85)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_progress_bg"]
+bg_color = Color(0.06, 0.07, 0.09, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.32, 0.35, 0.4, 0.9)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_progress_fill"]
+bg_color = Color(0.84, 0.67, 0.34, 0.95)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_confirm_normal"]
+bg_color = Color(0.24, 0.44, 0.28, 0.96)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.55, 0.82, 0.58, 0.95)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_confirm_hover"]
+bg_color = Color(0.29, 0.53, 0.34, 0.98)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.68, 0.92, 0.7, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_confirm_disabled"]
+bg_color = Color(0.16, 0.18, 0.2, 0.75)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.28, 0.3, 0.34, 0.7)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_exit_normal"]
+bg_color = Color(0.22, 0.24, 0.28, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.5, 0.54, 0.6, 0.85)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_exit_hover"]
+bg_color = Color(0.29, 0.31, 0.36, 0.98)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.7, 0.73, 0.78, 0.95)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+
+[node name="CarExpeditionMenu" type="Control"]
+layout_direction = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.04, 0.06, 0.78)
+
+[node name="WindshieldRainOverlay" type="ColorRect" parent="."]
+unique_name_in_owner = true
+visible = false
+material = SubResource("ShaderMaterial_rain")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="CenterMargin" type="MarginContainer" parent="."]
+layout_direction = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 36
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 36
+theme_override_constants/margin_bottom = 24
+
+[node name="DashboardPanel" type="PanelContainer" parent="CenterMargin"]
+layout_direction = 1
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_dashboard")
+
+[node name="MainMargin" type="MarginContainer" parent="CenterMargin/DashboardPanel"]
+layout_direction = 1
+layout_mode = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 16
+
+[node name="MainVBox" type="VBoxContainer" parent="CenterMargin/DashboardPanel/MainMargin"]
+layout_direction = 1
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+
+[node name="HeaderPanel" type="PanelContainer" parent="CenterMargin/DashboardPanel/MainMargin/MainVBox"]
+layout_direction = 1
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_header")
+
+[node name="HeaderMargin" type="MarginContainer" parent="CenterMargin/DashboardPanel/MainMargin/MainVBox/HeaderPanel"]
+layout_direction = 1
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 10
+
+[node name="HeaderVBox" type="VBoxContainer" parent="CenterMargin/DashboardPanel/MainMargin/MainVBox/HeaderPanel/HeaderMargin"]
+layout_direction = 1
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TopRow" type="HBoxContainer" parent="CenterMargin/DashboardPanel/MainMargin/MainVBox/HeaderPanel/HeaderMargin/HeaderVBox"]
+layout_direction = 1
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TitleLabel" type="Label" parent="CenterMargin/DashboardPanel/MainMargin/MainVBox/HeaderPanel/HeaderMargin/HeaderVBox/TopRow"]
+unique_name_in_owner = true
+layout_direction = 1
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.91, 0.75, 0.42, 1)
+theme_override_font_sizes/font_size = 20
+autowrap_mode = 3
+
+[node name="ClockBadge" type="PanelContainer" parent="CenterMargin/DashboardPanel/MainMargin/MainVBox/HeaderPanel/HeaderMargin/HeaderVBox/TopRow"]
+layout_direction = 1
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_clock_badge")
+
+[node name="ClockLabel" type="Label" parent="CenterMargin/DashboardPanel/MainMargin/MainVBox/HeaderPanel/HeaderMargin/HeaderVBox/TopRow/ClockBadge"]
+unique_name_in_owner = true
+layout_direction = 1
+layout_mode = 2
+custom_minimum_size = Vector2(150, 0)
+theme_override_colors/font_color = Color(0.95, 0.88, 0.68, 1)
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="MetricsRow" type="HBoxContainer" parent="CenterMargin/DashboardPanel/MainMargin/MainVBox/HeaderPanel/HeaderMargin/HeaderVBox"]
+layout_direction = 1
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="BalanceLabel" type="Label" parent="CenterMargin/DashboardPanel/MainMargin/MainVBox/HeaderPanel/HeaderMargin/HeaderVBox/MetricsRow"]
+unique_name_in_owner = true
+layout_direction = 1
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0.55, 0.86, 0.58, 1)
+theme_override_font_sizes/font_size = 16
+autowrap_mode = 3
+
+[node name="TrunkBox" type="VBoxContainer" parent="CenterMargin/DashboardPanel/MainMargin/MainVBox/HeaderPanel/HeaderMargin/HeaderVBox/MetricsRow"]
+layout_direction = 1
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="TrunkLabel" type="Label" parent="CenterMargin/DashboardPanel/MainMargin/MainVBox/HeaderPanel/HeaderMargin/HeaderVBox/MetricsRow/TrunkBox"]
+unique_name_in_owner = true
+layout_direction = 1
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94, 0.93, 0.88, 1)
+theme_override_font_sizes/font_size = 14
+autowrap_mode = 3
+
+[node name="TrunkProgressBar" type="ProgressBar" parent="CenterMargin/DashboardPanel/MainMargin/MainVBox/HeaderPanel/HeaderMargin/HeaderVBox/MetricsRow/TrunkBox"]
+unique_name_in_owner = true
+layout_direction = 1
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/background = SubResource("StyleBoxFlat_progress_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_progress_fill")
+max_value = 100.0
+show_percentage = false
+
+[node name="HSeparatorTop" type="HSeparator" parent="CenterMargin/DashboardPanel/MainMargin/MainVBox"]
+layout_mode = 2
+
+[node name="ContentSplit" type="HBoxContainer" parent="CenterMargin/DashboardPanel/MainMargin/MainVBox"]
+layout_direction = 1
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 14
+
+[node name="DestinationsColumn" type="VBoxContainer" parent="CenterMargin/DashboardPanel/MainMargin/MainVBox/ContentSplit"]
+layout_direction = 1
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.95
+theme_override_constants/separation = 8
+
+[node name="DestinationsHeaderLabel" type="Label" parent="CenterMargin/DashboardPanel/MainMargin/MainVBox/ContentSplit/DestinationsColumn"]
+unique_name_in_owner = true
+layout_direction = 1
+layout_mode = 2
+theme_override_colors/font_color = Color(0.91, 0.75, 0.42, 1)
+theme_override_font_sizes/font_size = 15
+autowrap_mode = 3
+
+[node name="StoresScroll" type="ScrollContainer" parent="CenterMargin/DashboardPanel/MainMargin/MainVBox/ContentSplit/DestinationsColumn"]
+layout_direction = 1
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="StoresList" type="VBoxContainer" parent="CenterMargin/DashboardPanel/MainMargin/MainVBox/ContentSplit/DestinationsColumn/StoresScroll"]
+unique_name_in_owner = true
+layout_direction = 1
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="VSeparatorMiddle" type="VSeparator" parent="CenterMargin/DashboardPanel/MainMargin/MainVBox/ContentSplit"]
+layout_mode = 2
+
+[node name="CatalogColumn" type="VBoxContainer" parent="CenterMargin/DashboardPanel/MainMargin/MainVBox/ContentSplit"]
+layout_direction = 1
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 1.45
+theme_override_constants/separation = 8
+
+[node name="CatalogHeaderRow" type="HBoxContainer" parent="CenterMargin/DashboardPanel/MainMargin/MainVBox/ContentSplit/CatalogColumn"]
+layout_direction = 1
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="CatalogTitleLabel" type="Label" parent="CenterMargin/DashboardPanel/MainMargin/MainVBox/ContentSplit/CatalogColumn/CatalogHeaderRow"]
+unique_name_in_owner = true
+layout_direction = 1
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.91, 0.75, 0.42, 1)
+theme_override_font_sizes/font_size = 15
+autowrap_mode = 3
+
+[node name="SelectedStoreStatusLabel" type="Label" parent="CenterMargin/DashboardPanel/MainMargin/MainVBox/ContentSplit/CatalogColumn/CatalogHeaderRow"]
+unique_name_in_owner = true
+layout_direction = 1
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_font_sizes/font_size = 14
+autowrap_mode = 3
+
+[node name="SelectedStoreDescLabel" type="Label" parent="CenterMargin/DashboardPanel/MainMargin/MainVBox/ContentSplit/CatalogColumn"]
+unique_name_in_owner = true
+visible = false
+layout_direction = 1
+layout_mode = 2
+theme_override_colors/font_color = Color(0.73, 0.75, 0.78, 1)
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 3
+
+[node name="CatalogScroll" type="ScrollContainer" parent="CenterMargin/DashboardPanel/MainMargin/MainVBox/ContentSplit/CatalogColumn"]
+layout_direction = 1
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="CatalogList" type="VBoxContainer" parent="CenterMargin/DashboardPanel/MainMargin/MainVBox/ContentSplit/CatalogColumn/CatalogScroll"]
+unique_name_in_owner = true
+layout_direction = 1
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="CartSummaryPanel" type="PanelContainer" parent="CenterMargin/DashboardPanel/MainMargin/MainVBox/ContentSplit/CatalogColumn"]
+layout_direction = 1
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_cart_summary")
+
+[node name="CartSummaryMargin" type="MarginContainer" parent="CenterMargin/DashboardPanel/MainMargin/MainVBox/ContentSplit/CatalogColumn/CartSummaryPanel"]
+layout_direction = 1
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 8
+
+[node name="CartSummaryVBox" type="VBoxContainer" parent="CenterMargin/DashboardPanel/MainMargin/MainVBox/ContentSplit/CatalogColumn/CartSummaryPanel/CartSummaryMargin"]
+layout_direction = 1
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="CartSummaryTitleLabel" type="Label" parent="CenterMargin/DashboardPanel/MainMargin/MainVBox/ContentSplit/CatalogColumn/CartSummaryPanel/CartSummaryMargin/CartSummaryVBox"]
+unique_name_in_owner = true
+layout_direction = 1
+layout_mode = 2
+theme_override_colors/font_color = Color(0.91, 0.75, 0.42, 1)
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 3
+
+[node name="CartSummaryItemsLabel" type="Label" parent="CenterMargin/DashboardPanel/MainMargin/MainVBox/ContentSplit/CatalogColumn/CartSummaryPanel/CartSummaryMargin/CartSummaryVBox"]
+unique_name_in_owner = true
+layout_direction = 1
+layout_mode = 2
+theme_override_colors/font_color = Color(0.73, 0.75, 0.78, 1)
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 3
+
+[node name="HSeparatorBottom" type="HSeparator" parent="CenterMargin/DashboardPanel/MainMargin/MainVBox"]
+layout_mode = 2
+
+[node name="FeedbackLabel" type="Label" parent="CenterMargin/DashboardPanel/MainMargin/MainVBox"]
+unique_name_in_owner = true
+visible = false
+layout_direction = 1
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.44, 0.4, 1)
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="FooterPanel" type="PanelContainer" parent="CenterMargin/DashboardPanel/MainMargin/MainVBox"]
+layout_direction = 1
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_footer")
+
+[node name="FooterMargin" type="MarginContainer" parent="CenterMargin/DashboardPanel/MainMargin/MainVBox/FooterPanel"]
+layout_direction = 1
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 10
+
+[node name="FooterVBox" type="VBoxContainer" parent="CenterMargin/DashboardPanel/MainMargin/MainVBox/FooterPanel/FooterMargin"]
+layout_direction = 1
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="PreviewRow" type="HBoxContainer" parent="CenterMargin/DashboardPanel/MainMargin/MainVBox/FooterPanel/FooterMargin/FooterVBox"]
+layout_direction = 1
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="EstimatedTimeLabel" type="Label" parent="CenterMargin/DashboardPanel/MainMargin/MainVBox/FooterPanel/FooterMargin/FooterVBox/PreviewRow"]
+unique_name_in_owner = true
+layout_direction = 1
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.95, 0.88, 0.68, 1)
+theme_override_font_sizes/font_size = 14
+autowrap_mode = 3
+
+[node name="EstimatedCostLabel" type="Label" parent="CenterMargin/DashboardPanel/MainMargin/MainVBox/FooterPanel/FooterMargin/FooterVBox/PreviewRow"]
+unique_name_in_owner = true
+layout_direction = 1
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.91, 0.75, 0.42, 1)
+theme_override_font_sizes/font_size = 14
+autowrap_mode = 3
+
+[node name="EstimatedWeightLabel" type="Label" parent="CenterMargin/DashboardPanel/MainMargin/MainVBox/FooterPanel/FooterMargin/FooterVBox/PreviewRow"]
+unique_name_in_owner = true
+layout_direction = 1
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.94, 0.93, 0.88, 1)
+theme_override_font_sizes/font_size = 14
+autowrap_mode = 3
+
+[node name="ActionsRow" type="HBoxContainer" parent="CenterMargin/DashboardPanel/MainMargin/MainVBox/FooterPanel/FooterMargin/FooterVBox"]
+layout_direction = 1
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="ConfirmButton" type="Button" parent="CenterMargin/DashboardPanel/MainMargin/MainVBox/FooterPanel/FooterMargin/FooterVBox/ActionsRow"]
+unique_name_in_owner = true
+layout_direction = 1
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.4
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.95, 0.98, 0.95, 1)
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_confirm_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_confirm_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_confirm_hover")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_confirm_disabled")
+autowrap_mode = 3
+
+[node name="ExitButton" type="Button" parent="CenterMargin/DashboardPanel/MainMargin/MainVBox/FooterPanel/FooterMargin/FooterVBox/ActionsRow"]
+unique_name_in_owner = true
+layout_direction = 1
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.92, 0.93, 0.95, 1)
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_exit_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_exit_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_exit_hover")
+autowrap_mode = 3
+
+[node name="TransitionOverlay" type="ColorRect" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.025, 0.035, 1)
+
+[node name="TransitionCenter" type="CenterContainer" parent="TransitionOverlay"]
+layout_direction = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TransitionLabel" type="Label" parent="TransitionOverlay/TransitionCenter"]
+unique_name_in_owner = true
+layout_direction = 1
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.88, 0.68, 1)
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+autowrap_mode = 3

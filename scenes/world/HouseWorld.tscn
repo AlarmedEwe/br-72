@@ -1,0 +1,999 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="Mat_FloorLiving"]
+albedo_color = Color(0.76, 0.66, 0.54, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Mat_FloorKitchen"]
+albedo_color = Color(0.84, 0.84, 0.8, 1)
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="Mat_FloorBedroom"]
+albedo_color = Color(0.68, 0.54, 0.42, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Mat_FloorBathroom"]
+albedo_color = Color(0.76, 0.85, 0.87, 1)
+roughness = 0.65
+
+[sub_resource type="StandardMaterial3D" id="Mat_FloorService"]
+albedo_color = Color(0.64, 0.65, 0.63, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_FloorGarage"]
+albedo_color = Color(0.48, 0.49, 0.5, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="Mat_FloorVeranda"]
+albedo_color = Color(0.68, 0.34, 0.24, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="Mat_FloorYard"]
+albedo_color = Color(0.32, 0.46, 0.24, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="Mat_LakeBed"]
+albedo_color = Color(0.14, 0.19, 0.16, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Mat_LakeWater"]
+transparency = 1
+albedo_color = Color(0.11, 0.3, 0.42, 0.84)
+roughness = 0.2
+metallic = 0.1
+
+[sub_resource type="StandardMaterial3D" id="Mat_WallExterior"]
+albedo_color = Color(0.88, 0.83, 0.72, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_WallInterior"]
+albedo_color = Color(0.92, 0.9, 0.84, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Mat_VerandaRail"]
+albedo_color = Color(0.54, 0.29, 0.2, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Mat_Fence"]
+albedo_color = Color(0.45, 0.42, 0.38, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="Mat_YardGate"]
+albedo_color = Color(0.24, 0.27, 0.3, 1)
+metallic = 0.35
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="Mat_WindowSill"]
+albedo_color = Color(0.46, 0.62, 0.72, 1)
+roughness = 0.4
+
+[sub_resource type="BoxMesh" id="BoxMesh_FloorBedroom"]
+material = SubResource("Mat_FloorBedroom")
+size = Vector3(6, 0.2, 5.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape_FloorBedroom"]
+size = Vector3(6, 0.2, 5.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_FloorBathroom"]
+material = SubResource("Mat_FloorBathroom")
+size = Vector3(6, 0.2, 4.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape_FloorBathroom"]
+size = Vector3(6, 0.2, 4.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_FloorLiving"]
+material = SubResource("Mat_FloorLiving")
+size = Vector3(7.5, 0.2, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape_FloorLiving"]
+size = Vector3(7.5, 0.2, 10)
+
+[sub_resource type="BoxMesh" id="BoxMesh_FloorKitchen"]
+material = SubResource("Mat_FloorKitchen")
+size = Vector3(6.5, 0.2, 6.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape_FloorKitchen"]
+size = Vector3(6.5, 0.2, 6.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_FloorService"]
+material = SubResource("Mat_FloorService")
+size = Vector3(6.5, 0.2, 3.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape_FloorService"]
+size = Vector3(6.5, 0.2, 3.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_FloorGarage"]
+material = SubResource("Mat_FloorGarage")
+size = Vector3(5, 0.2, 8.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape_FloorGarage"]
+size = Vector3(5, 0.2, 8.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_FloorVeranda"]
+material = SubResource("Mat_FloorVeranda")
+size = Vector3(20, 0.2, 2.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape_FloorVeranda"]
+size = Vector3(20, 0.2, 2.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_FloorYard"]
+material = SubResource("Mat_FloorYard")
+size = Vector3(25, 0.2, 6.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape_FloorYard"]
+size = Vector3(25, 0.2, 6.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_LakeBed"]
+material = SubResource("Mat_LakeBed")
+size = Vector3(30, 0.2, 8)
+
+[sub_resource type="BoxShape3D" id="BoxShape_LakeBed"]
+size = Vector3(30, 0.2, 8)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_LakeWater"]
+material = SubResource("Mat_LakeWater")
+size = Vector2(30, 14.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_WallNorth"]
+material = SubResource("Mat_WallExterior")
+size = Vector3(20.2, 2.4, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape_WallNorth"]
+size = Vector3(20.2, 2.4, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_WallWest"]
+material = SubResource("Mat_WallExterior")
+size = Vector3(0.2, 2.4, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape_WallWest"]
+size = Vector3(0.2, 2.4, 10)
+
+[sub_resource type="BoxMesh" id="BoxMesh_WallEastKitchen"]
+material = SubResource("Mat_WallExterior")
+size = Vector3(0.2, 1.6, 6.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape_WallEastKitchen"]
+size = Vector3(0.2, 1.6, 6.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_WallEastServiceA"]
+material = SubResource("Mat_WallInterior")
+size = Vector3(0.2, 1.1, 0.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape_WallEastServiceA"]
+size = Vector3(0.2, 1.1, 0.8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_WallEastServiceB"]
+material = SubResource("Mat_WallInterior")
+size = Vector3(0.2, 1.1, 0.7)
+
+[sub_resource type="BoxShape3D" id="BoxShape_WallEastServiceB"]
+size = Vector3(0.2, 1.1, 0.7)
+
+[sub_resource type="BoxMesh" id="BoxMesh_WallGarageNorth"]
+material = SubResource("Mat_WallExterior")
+size = Vector3(5, 2, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape_WallGarageNorth"]
+size = Vector3(5, 2, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_WallGarageEast"]
+material = SubResource("Mat_WallExterior")
+size = Vector3(0.2, 1.2, 8.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape_WallGarageEast"]
+size = Vector3(0.2, 1.2, 8.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_WallSouthLeft"]
+material = SubResource("Mat_WallExterior")
+size = Vector3(6.4, 0.85, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape_WallSouthLeft"]
+size = Vector3(6.4, 0.85, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_WallSouthWindowSill"]
+material = SubResource("Mat_WindowSill")
+size = Vector3(2, 0.45, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape_WallSouthWindowSill"]
+size = Vector3(2, 0.45, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_WallSouthMidLeft"]
+material = SubResource("Mat_WallExterior")
+size = Vector3(0.4, 0.85, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape_WallSouthMidLeft"]
+size = Vector3(0.4, 0.85, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_WallSouthRight"]
+material = SubResource("Mat_WallExterior")
+size = Vector3(8.8, 0.85, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape_WallSouthRight"]
+size = Vector3(8.8, 0.85, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_WallIntBedLivA"]
+material = SubResource("Mat_WallInterior")
+size = Vector3(0.2, 1.1, 3.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape_WallIntBedLivA"]
+size = Vector3(0.2, 1.1, 3.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_WallIntBathLivA"]
+material = SubResource("Mat_WallInterior")
+size = Vector3(0.2, 1.1, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape_WallIntBathLivA"]
+size = Vector3(0.2, 1.1, 1.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_WallIntBathLivB"]
+material = SubResource("Mat_WallInterior")
+size = Vector3(0.2, 1.1, 1.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape_WallIntBathLivB"]
+size = Vector3(0.2, 1.1, 1.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_WallIntBedBath"]
+material = SubResource("Mat_WallInterior")
+size = Vector3(3.8, 1.1, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape_WallIntBedBath"]
+size = Vector3(3.8, 1.1, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_WallIntLivKitA"]
+material = SubResource("Mat_WallInterior")
+size = Vector3(0.2, 1.1, 3.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape_WallIntLivKitA"]
+size = Vector3(0.2, 1.1, 3.8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_WallIntLivServA"]
+material = SubResource("Mat_WallInterior")
+size = Vector3(0.2, 1.1, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape_WallIntLivServA"]
+size = Vector3(0.2, 1.1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_WallIntLivServB"]
+material = SubResource("Mat_WallInterior")
+size = Vector3(0.2, 1.1, 0.7)
+
+[sub_resource type="BoxShape3D" id="BoxShape_WallIntLivServB"]
+size = Vector3(0.2, 1.1, 0.7)
+
+[sub_resource type="BoxMesh" id="BoxMesh_WallIntKitServ"]
+material = SubResource("Mat_WallInterior")
+size = Vector3(3.5, 1.1, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape_WallIntKitServ"]
+size = Vector3(3.5, 1.1, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_VerandaRailLeft"]
+material = SubResource("Mat_VerandaRail")
+size = Vector3(8, 0.5, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape_VerandaRailLeft"]
+size = Vector3(8, 0.5, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_VerandaRailRight"]
+material = SubResource("Mat_VerandaRail")
+size = Vector3(7.8, 0.5, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape_VerandaRailRight"]
+size = Vector3(7.8, 0.5, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_FenceYardWest"]
+material = SubResource("Mat_Fence")
+size = Vector3(0.2, 1.2, 9)
+
+[sub_resource type="BoxShape3D" id="BoxShape_FenceYardWest"]
+size = Vector3(0.2, 1.2, 9)
+
+[sub_resource type="BoxMesh" id="BoxMesh_FenceYardEastA"]
+material = SubResource("Mat_Fence")
+size = Vector3(0.2, 1.2, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape_FenceYardEastA"]
+size = Vector3(0.2, 1.2, 1.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_FenceYardEastB"]
+material = SubResource("Mat_Fence")
+size = Vector3(0.2, 1.2, 1.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape_FenceYardEastB"]
+size = Vector3(0.2, 1.2, 1.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_YardGate"]
+material = SubResource("Mat_YardGate")
+size = Vector3(0.2, 1.6, 3.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape_YardGate"]
+size = Vector3(0.2, 1.6, 3.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_LakeBankBorder"]
+material = SubResource("Mat_Fence")
+size = Vector3(25.2, 0.3, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape_LakeBankBorder"]
+size = Vector3(25.2, 0.3, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape_ZoneKitchen"]
+size = Vector3(6.3, 2.6, 6.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape_ZoneLivingRoom"]
+size = Vector3(7.3, 2.6, 9.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape_ZoneBedroom"]
+size = Vector3(5.8, 2.6, 5.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape_ZoneBathroom"]
+size = Vector3(5.8, 2.6, 4.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape_ZoneServiceArea"]
+size = Vector3(6.3, 2.6, 3.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape_ZoneGarage"]
+size = Vector3(4.8, 2.6, 8.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape_ZoneVeranda"]
+size = Vector3(19.8, 2.6, 2.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape_ZoneYard"]
+size = Vector3(24.8, 2.6, 6.3)
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_HouseWorld"]
+geometry_parsed_geometry_type = 1
+geometry_collision_mask = 1
+cell_size = 0.25
+cell_height = 0.25
+agent_height = 1.7
+agent_radius = 0.35
+agent_max_climb = 0.25
+agent_max_slope = 45.0
+filter_baking_aabb = AABB(-10.5, -0.5, -7.5, 26, 3, 20)
+
+[sub_resource type="GDScript" id="GDScript_HouseNavRegion"]
+script/source = "extends NavigationRegion3D
+
+signal navmesh_baked(polygon_count: int)
+
+
+func _ready() -> void:
+	if navigation_mesh == null:
+		return
+	if navigation_mesh.get_polygon_count() == 0:
+		call_deferred(\"rebake_house_navmesh\")
+
+
+func rebake_house_navmesh() -> void:
+	if navigation_mesh == null or not is_inside_tree():
+		return
+	var root_node := get_parent()
+	if root_node == null:
+		return
+	var source_geometry := NavigationMeshSourceGeometryData3D.new()
+	NavigationServer3D.parse_source_geometry_data(navigation_mesh, source_geometry, root_node)
+	NavigationServer3D.bake_from_source_geometry_data(navigation_mesh, source_geometry)
+	NavigationServer3D.region_set_navigation_mesh(get_region_rid(), navigation_mesh)
+	navmesh_baked.emit(navigation_mesh.get_polygon_count())
+"
+
+[node name="HouseWorld" type="Node3D"]
+
+[node name="Floors" type="Node3D" parent="."]
+
+[node name="Floor_bedroom" type="StaticBody3D" parent="Floors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, -0.1, -4.25)
+collision_layer = 1
+collision_mask = 0
+metadata/room_id = "bedroom"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floors/Floor_bedroom"]
+mesh = SubResource("BoxMesh_FloorBedroom")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floors/Floor_bedroom"]
+shape = SubResource("BoxShape_FloorBedroom")
+
+[node name="Floor_bathroom" type="StaticBody3D" parent="Floors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, -0.1, 0.75)
+collision_layer = 1
+collision_mask = 0
+metadata/room_id = "bathroom"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floors/Floor_bathroom"]
+mesh = SubResource("BoxMesh_FloorBathroom")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floors/Floor_bathroom"]
+shape = SubResource("BoxShape_FloorBathroom")
+
+[node name="Floor_living_room" type="StaticBody3D" parent="Floors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, -0.1, -2)
+collision_layer = 1
+collision_mask = 0
+metadata/room_id = "living_room"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floors/Floor_living_room"]
+mesh = SubResource("BoxMesh_FloorLiving")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floors/Floor_living_room"]
+shape = SubResource("BoxShape_FloorLiving")
+
+[node name="Floor_kitchen" type="StaticBody3D" parent="Floors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.75, -0.1, -3.75)
+collision_layer = 1
+collision_mask = 0
+metadata/room_id = "kitchen"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floors/Floor_kitchen"]
+mesh = SubResource("BoxMesh_FloorKitchen")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floors/Floor_kitchen"]
+shape = SubResource("BoxShape_FloorKitchen")
+
+[node name="Floor_service_area" type="StaticBody3D" parent="Floors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.75, -0.1, 1.25)
+collision_layer = 1
+collision_mask = 0
+metadata/room_id = "service_area"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floors/Floor_service_area"]
+mesh = SubResource("BoxMesh_FloorService")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floors/Floor_service_area"]
+shape = SubResource("BoxShape_FloorService")
+
+[node name="Floor_garage" type="StaticBody3D" parent="Floors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, -0.1, 1.25)
+collision_layer = 1
+collision_mask = 0
+metadata/room_id = "garage"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floors/Floor_garage"]
+mesh = SubResource("BoxMesh_FloorGarage")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floors/Floor_garage"]
+shape = SubResource("BoxShape_FloorGarage")
+
+[node name="Floor_veranda" type="StaticBody3D" parent="Floors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 4.25)
+collision_layer = 1
+collision_mask = 0
+metadata/room_id = "veranda"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floors/Floor_veranda"]
+mesh = SubResource("BoxMesh_FloorVeranda")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floors/Floor_veranda"]
+shape = SubResource("BoxShape_FloorVeranda")
+
+[node name="Floor_yard" type="StaticBody3D" parent="Floors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, -0.1, 8.75)
+collision_layer = 1
+collision_mask = 0
+metadata/room_id = "yard"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floors/Floor_yard"]
+mesh = SubResource("BoxMesh_FloorYard")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floors/Floor_yard"]
+shape = SubResource("BoxShape_FloorYard")
+
+[node name="LakeBed" type="StaticBody3D" parent="Floors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, -0.7, 16)
+collision_layer = 1
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floors/LakeBed"]
+mesh = SubResource("BoxMesh_LakeBed")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floors/LakeBed"]
+shape = SubResource("BoxShape_LakeBed")
+
+[node name="Walls" type="Node3D" parent="."]
+
+[node name="Wall_North" type="StaticBody3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, -7)
+collision_layer = 1
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Walls/Wall_North"]
+mesh = SubResource("BoxMesh_WallNorth")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/Wall_North"]
+shape = SubResource("BoxShape_WallNorth")
+
+[node name="Wall_West" type="StaticBody3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 1.2, -2)
+collision_layer = 1
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Walls/Wall_West"]
+mesh = SubResource("BoxMesh_WallWest")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/Wall_West"]
+shape = SubResource("BoxShape_WallWest")
+
+[node name="Wall_East_Kitchen" type="StaticBody3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.8, -3.75)
+collision_layer = 1
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Walls/Wall_East_Kitchen"]
+mesh = SubResource("BoxMesh_WallEastKitchen")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/Wall_East_Kitchen"]
+shape = SubResource("BoxShape_WallEastKitchen")
+
+[node name="Wall_East_Service_A" type="StaticBody3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.55, -0.1)
+collision_layer = 1
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Walls/Wall_East_Service_A"]
+mesh = SubResource("BoxMesh_WallEastServiceA")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/Wall_East_Service_A"]
+shape = SubResource("BoxShape_WallEastServiceA")
+
+[node name="Wall_East_Service_B" type="StaticBody3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.55, 2.65)
+collision_layer = 1
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Walls/Wall_East_Service_B"]
+mesh = SubResource("BoxMesh_WallEastServiceB")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/Wall_East_Service_B"]
+shape = SubResource("BoxShape_WallEastServiceB")
+
+[node name="Wall_Garage_North" type="StaticBody3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 1, -3)
+collision_layer = 1
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Walls/Wall_Garage_North"]
+mesh = SubResource("BoxMesh_WallGarageNorth")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/Wall_Garage_North"]
+shape = SubResource("BoxShape_WallGarageNorth")
+
+[node name="Wall_Garage_East" type="StaticBody3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0.6, 1.25)
+collision_layer = 1
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Walls/Wall_Garage_East"]
+mesh = SubResource("BoxMesh_WallGarageEast")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/Wall_Garage_East"]
+shape = SubResource("BoxShape_WallGarageEast")
+
+[node name="Wall_South_Left" type="StaticBody3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.8, 0.425, 3)
+collision_layer = 1
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Walls/Wall_South_Left"]
+mesh = SubResource("BoxMesh_WallSouthLeft")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/Wall_South_Left"]
+shape = SubResource("BoxShape_WallSouthLeft")
+
+[node name="Wall_South_WindowSill" type="StaticBody3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 0.225, 3)
+collision_layer = 1
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Walls/Wall_South_WindowSill"]
+mesh = SubResource("BoxMesh_WallSouthWindowSill")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/Wall_South_WindowSill"]
+shape = SubResource("BoxShape_WallSouthWindowSill")
+
+[node name="Wall_South_MidLeft" type="StaticBody3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 0.425, 3)
+collision_layer = 1
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Walls/Wall_South_MidLeft"]
+mesh = SubResource("BoxMesh_WallSouthMidLeft")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/Wall_South_MidLeft"]
+shape = SubResource("BoxShape_WallSouthMidLeft")
+
+[node name="Wall_South_Right" type="StaticBody3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, 0.425, 3)
+collision_layer = 1
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Walls/Wall_South_Right"]
+mesh = SubResource("BoxMesh_WallSouthRight")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/Wall_South_Right"]
+shape = SubResource("BoxShape_WallSouthRight")
+
+[node name="Wall_Int_BedLiv_A" type="StaticBody3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.55, -5.35)
+collision_layer = 1
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Walls/Wall_Int_BedLiv_A"]
+mesh = SubResource("BoxMesh_WallIntBedLivA")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/Wall_Int_BedLiv_A"]
+shape = SubResource("BoxShape_WallIntBedLivA")
+
+[node name="Wall_Int_BathLiv_A" type="StaticBody3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.55, -0.95)
+collision_layer = 1
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Walls/Wall_Int_BathLiv_A"]
+mesh = SubResource("BoxMesh_WallIntBathLivA")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/Wall_Int_BathLiv_A"]
+shape = SubResource("BoxShape_WallIntBathLivA")
+
+[node name="Wall_Int_BathLiv_B" type="StaticBody3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.55, 2.4)
+collision_layer = 1
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Walls/Wall_Int_BathLiv_B"]
+mesh = SubResource("BoxMesh_WallIntBathLivB")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/Wall_Int_BathLiv_B"]
+shape = SubResource("BoxShape_WallIntBathLivB")
+
+[node name="Wall_Int_BedBath" type="StaticBody3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.1, 0.55, -1.5)
+collision_layer = 1
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Walls/Wall_Int_BedBath"]
+mesh = SubResource("BoxMesh_WallIntBedBath")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/Wall_Int_BedBath"]
+shape = SubResource("BoxShape_WallIntBedBath")
+
+[node name="Wall_Int_LivKit_A" type="StaticBody3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0.55, -5.1)
+collision_layer = 1
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Walls/Wall_Int_LivKit_A"]
+mesh = SubResource("BoxMesh_WallIntLivKitA")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/Wall_Int_LivKit_A"]
+shape = SubResource("BoxShape_WallIntLivKitA")
+
+[node name="Wall_Int_LivServ_A" type="StaticBody3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0.55, -0.2)
+collision_layer = 1
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Walls/Wall_Int_LivServ_A"]
+mesh = SubResource("BoxMesh_WallIntLivServA")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/Wall_Int_LivServ_A"]
+shape = SubResource("BoxShape_WallIntLivServA")
+
+[node name="Wall_Int_LivServ_B" type="StaticBody3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0.55, 2.65)
+collision_layer = 1
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Walls/Wall_Int_LivServ_B"]
+mesh = SubResource("BoxMesh_WallIntLivServB")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/Wall_Int_LivServ_B"]
+shape = SubResource("BoxShape_WallIntLivServB")
+
+[node name="Wall_Int_KitServ" type="StaticBody3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.25, 0.55, -0.5)
+collision_layer = 1
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Walls/Wall_Int_KitServ"]
+mesh = SubResource("BoxMesh_WallIntKitServ")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/Wall_Int_KitServ"]
+shape = SubResource("BoxShape_WallIntKitServ")
+
+[node name="Veranda_Rail_Left" type="StaticBody3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.25, 5.5)
+collision_layer = 1
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Walls/Veranda_Rail_Left"]
+mesh = SubResource("BoxMesh_VerandaRailLeft")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/Veranda_Rail_Left"]
+shape = SubResource("BoxShape_VerandaRailLeft")
+
+[node name="Veranda_Rail_Right" type="StaticBody3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.9, 0.25, 5.5)
+collision_layer = 1
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Walls/Veranda_Rail_Right"]
+mesh = SubResource("BoxMesh_VerandaRailRight")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/Veranda_Rail_Right"]
+shape = SubResource("BoxShape_VerandaRailRight")
+
+[node name="Fence_Yard_West" type="StaticBody3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.6, 7.5)
+collision_layer = 1
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Walls/Fence_Yard_West"]
+mesh = SubResource("BoxMesh_FenceYardWest")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/Fence_Yard_West"]
+shape = SubResource("BoxShape_FenceYardWest")
+
+[node name="Fence_Yard_East_A" type="StaticBody3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0.6, 6.25)
+collision_layer = 1
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Walls/Fence_Yard_East_A"]
+mesh = SubResource("BoxMesh_FenceYardEastA")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/Fence_Yard_East_A"]
+shape = SubResource("BoxShape_FenceYardEastA")
+
+[node name="Fence_Yard_East_B" type="StaticBody3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0.6, 11.3)
+collision_layer = 1
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Walls/Fence_Yard_East_B"]
+mesh = SubResource("BoxMesh_FenceYardEastB")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/Fence_Yard_East_B"]
+shape = SubResource("BoxShape_FenceYardEastB")
+
+[node name="LakeBank_Border" type="StaticBody3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0.15, 12)
+collision_layer = 1
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Walls/LakeBank_Border"]
+mesh = SubResource("BoxMesh_LakeBankBorder")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/LakeBank_Border"]
+shape = SubResource("BoxShape_LakeBankBorder")
+
+[node name="YardGate" type="StaticBody3D" parent="." groups=["yard_gate"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0.8, 8.8)
+collision_layer = 1
+collision_mask = 0
+metadata/room_id = "yard"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="YardGate"]
+mesh = SubResource("BoxMesh_YardGate")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="YardGate"]
+shape = SubResource("BoxShape_YardGate")
+
+[node name="LakeWaterPlane" type="MeshInstance3D" parent="." groups=["lake_water"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, -0.25, 12.8)
+mesh = SubResource("PlaneMesh_LakeWater")
+
+[node name="RoomZones" type="Node3D" parent="."]
+
+[node name="RoomZone_kitchen" type="Area3D" parent="RoomZones" groups=["room_zone"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.75, 1.3, -3.75)
+collision_layer = 0
+collision_mask = 2
+metadata/room_id = "kitchen"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RoomZones/RoomZone_kitchen"]
+shape = SubResource("BoxShape_ZoneKitchen")
+
+[node name="RoomZone_living_room" type="Area3D" parent="RoomZones" groups=["room_zone"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 1.3, -2)
+collision_layer = 0
+collision_mask = 2
+metadata/room_id = "living_room"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RoomZones/RoomZone_living_room"]
+shape = SubResource("BoxShape_ZoneLivingRoom")
+
+[node name="RoomZone_bedroom" type="Area3D" parent="RoomZones" groups=["room_zone"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 1.3, -4.25)
+collision_layer = 0
+collision_mask = 2
+metadata/room_id = "bedroom"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RoomZones/RoomZone_bedroom"]
+shape = SubResource("BoxShape_ZoneBedroom")
+
+[node name="RoomZone_bathroom" type="Area3D" parent="RoomZones" groups=["room_zone"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 1.3, 0.75)
+collision_layer = 0
+collision_mask = 2
+metadata/room_id = "bathroom"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RoomZones/RoomZone_bathroom"]
+shape = SubResource("BoxShape_ZoneBathroom")
+
+[node name="RoomZone_service_area" type="Area3D" parent="RoomZones" groups=["room_zone"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.75, 1.3, 1.25)
+collision_layer = 0
+collision_mask = 2
+metadata/room_id = "service_area"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RoomZones/RoomZone_service_area"]
+shape = SubResource("BoxShape_ZoneServiceArea")
+
+[node name="RoomZone_garage" type="Area3D" parent="RoomZones" groups=["room_zone"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 1.3, 1.25)
+collision_layer = 0
+collision_mask = 2
+metadata/room_id = "garage"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RoomZones/RoomZone_garage"]
+shape = SubResource("BoxShape_ZoneGarage")
+
+[node name="RoomZone_veranda" type="Area3D" parent="RoomZones" groups=["room_zone"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 4.25)
+collision_layer = 0
+collision_mask = 2
+metadata/room_id = "veranda"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RoomZones/RoomZone_veranda"]
+shape = SubResource("BoxShape_ZoneVeranda")
+
+[node name="RoomZone_yard" type="Area3D" parent="RoomZones" groups=["room_zone"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 1.3, 8.75)
+collision_layer = 0
+collision_mask = 2
+metadata/room_id = "yard"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RoomZones/RoomZone_yard"]
+shape = SubResource("BoxShape_ZoneYard")
+
+[node name="InteractableAnchors" type="Node3D" parent="."]
+
+[node name="CarAnchor" type="Marker3D" parent="InteractableAnchors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 0, 1.5)
+metadata/room_id = "garage"
+
+[node name="CarTrunkAnchor" type="Marker3D" parent="InteractableAnchors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 0, 3.8)
+metadata/room_id = "garage"
+
+[node name="FridgeAnchor" type="Marker3D" parent="InteractableAnchors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4, 0, -6.2)
+metadata/room_id = "kitchen"
+
+[node name="PantryAnchor" type="Marker3D" parent="InteractableAnchors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, 0, -6.2)
+metadata/room_id = "kitchen"
+
+[node name="ClayFilterAnchor" type="Marker3D" parent="InteractableAnchors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -6.2)
+metadata/room_id = "kitchen"
+
+[node name="StoveAnchor" type="Marker3D" parent="InteractableAnchors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.2, 0, -4.4)
+metadata/room_id = "kitchen"
+
+[node name="KitchenTapAnchor" type="Marker3D" parent="InteractableAnchors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.2, 0, -2.4)
+metadata/room_id = "kitchen"
+
+[node name="BathroomTapAnchor" type="Marker3D" parent="InteractableAnchors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.2, 0, 0.8)
+metadata/room_id = "bathroom"
+
+[node name="RainZoneAnchor" type="Marker3D" parent="InteractableAnchors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 8.8)
+metadata/room_id = "yard"
+
+[node name="RadioAnchor" type="Marker3D" parent="InteractableAnchors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 0, -6)
+metadata/room_id = "living_room"
+
+[node name="SofaAnchor" type="Marker3D" parent="InteractableAnchors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, -5.6)
+metadata/room_id = "living_room"
+
+[node name="BedAnchor" type="Marker3D" parent="InteractableAnchors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -5.2)
+metadata/room_id = "bedroom"
+
+[node name="LivingRoomLeakAnchor" type="Marker3D" parent="InteractableAnchors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0, -1.8)
+metadata/room_id = "living_room"
+
+[node name="FamilyAlbumAnchor" type="Marker3D" parent="InteractableAnchors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 0, -5.8)
+metadata/room_id = "living_room"
+
+[node name="CandleKitchenAnchor" type="Marker3D" parent="InteractableAnchors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 0, -3.5)
+metadata/room_id = "kitchen"
+
+[node name="CandleLivingAnchor" type="Marker3D" parent="InteractableAnchors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0, -3.2)
+metadata/room_id = "living_room"
+
+[node name="CandleBedroomAnchor" type="Marker3D" parent="InteractableAnchors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6, 0, -5.8)
+metadata/room_id = "bedroom"
+
+[node name="WindowLivingAnchor" type="Marker3D" parent="InteractableAnchors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 0, 2.5)
+metadata/room_id = "living_room"
+
+[node name="VerandaDoorAnchor" type="Marker3D" parent="InteractableAnchors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3)
+metadata/room_id = "living_room"
+
+[node name="PlayerSpawn" type="Marker3D" parent="InteractableAnchors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.2)
+metadata/room_id = "living_room"
+
+[node name="RoomLights" type="Node3D" parent="."]
+
+[node name="AmbientDirectionalLight" type="DirectionalLight3D" parent="RoomLights"]
+transform = Transform3D(0.819152, -0.40558, 0.40558, 0, 0.707107, 0.707107, -0.573576, -0.579228, 0.579228, 0, 12, 0)
+light_color = Color(1, 0.96, 0.88, 1)
+light_energy = 1.1
+shadow_enabled = true
+
+[node name="Light_kitchen" type="OmniLight3D" parent="RoomLights" groups=["room_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.75, 2.5, -3.75)
+light_color = Color(1, 0.95, 0.85, 1)
+light_energy = 1.3
+omni_range = 8.0
+metadata/room_id = "kitchen"
+
+[node name="Light_living_room" type="OmniLight3D" parent="RoomLights" groups=["room_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 2.5, -2)
+light_color = Color(1, 0.93, 0.8, 1)
+light_energy = 1.4
+omni_range = 10.0
+metadata/room_id = "living_room"
+
+[node name="Light_bedroom" type="OmniLight3D" parent="RoomLights" groups=["room_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 2.5, -4.25)
+light_color = Color(1, 0.92, 0.78, 1)
+light_energy = 1.1
+omni_range = 7.5
+metadata/room_id = "bedroom"
+
+[node name="Light_bathroom" type="OmniLight3D" parent="RoomLights" groups=["room_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 2.5, 0.75)
+light_color = Color(0.92, 0.97, 1, 1)
+light_energy = 1.2
+omni_range = 6.5
+metadata/room_id = "bathroom"
+
+[node name="Light_service_area" type="OmniLight3D" parent="RoomLights" groups=["room_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.75, 2.5, 1.25)
+light_color = Color(0.96, 0.98, 1, 1)
+light_energy = 1.1
+omni_range = 7.0
+metadata/room_id = "service_area"
+
+[node name="Light_garage" type="OmniLight3D" parent="RoomLights" groups=["room_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 2.5, 1.25)
+light_color = Color(0.95, 0.97, 1, 1)
+light_energy = 1.1
+omni_range = 8.5
+metadata/room_id = "garage"
+
+[node name="Light_veranda" type="OmniLight3D" parent="RoomLights" groups=["room_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, 4.25)
+light_color = Color(1, 0.9, 0.72, 1)
+light_energy = 0.9
+omni_range = 9.0
+metadata/room_id = "veranda"
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
+navigation_mesh = SubResource("NavigationMesh_HouseWorld")
+script = SubResource("GDScript_HouseNavRegion")

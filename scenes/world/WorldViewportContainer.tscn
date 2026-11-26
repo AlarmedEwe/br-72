@@ -1,0 +1,57 @@
+[gd_scene load_steps=2 format=3]
+
+[sub_resource type="GDScript" id="GDScript_WorldViewportContainer"]
+script/source = "extends SubViewportContainer
+
+const TARGET_RENDER_SIZE := Vector2i(640, 360)
+
+@onready var world_subviewport: SubViewport = $WorldSubViewport
+
+
+func _ready() -> void:
+	stretch = true
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	resized.connect(_update_viewport_scaling)
+	_update_viewport_scaling()
+
+
+func _update_viewport_scaling() -> void:
+	if size.x <= 0.0 or size.y <= 0.0:
+		return
+	var shrink_x := size.x / float(TARGET_RENDER_SIZE.x)
+	var shrink_y := size.y / float(TARGET_RENDER_SIZE.y)
+	var desired_shrink := maxi(1, roundi(minf(shrink_x, shrink_y)))
+	if stretch_shrink != desired_shrink:
+		stretch_shrink = desired_shrink
+
+
+func get_world_subviewport() -> SubViewport:
+	return world_subviewport
+
+
+func screen_to_world_viewport_position(screen_pos: Vector2) -> Vector2:
+	var rect := get_global_rect()
+	if rect.size.x <= 0.0 or rect.size.y <= 0.0 or world_subviewport == null:
+		return screen_pos
+	var normalized := (screen_pos - rect.position) / rect.size
+	return normalized * Vector2(world_subviewport.size)
+"
+
+[node name="WorldViewportContainer" type="SubViewportContainer"]
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+stretch = true
+script = SubResource("GDScript_WorldViewportContainer")
+
+[node name="WorldSubViewport" type="SubViewport" parent="."]
+handle_input_locally = false
+msaa_3d = 0
+screen_space_aa = 0
+audio_listener_enable_3d = true
+size = Vector2i(640, 360)
+render_target_update_mode = 4

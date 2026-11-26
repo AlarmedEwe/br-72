@@ -1,0 +1,207 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/game_over_screen.gd" id="1_script"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card"]
+content_margin_left = 38.0
+content_margin_top = 34.0
+content_margin_right = 38.0
+content_margin_bottom = 34.0
+bg_color = Color(0.098, 0.055, 0.063, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.82, 0.255, 0.255, 0.8)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_size = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_stats"]
+content_margin_left = 22.0
+content_margin_top = 18.0
+content_margin_right = 22.0
+content_margin_bottom = 18.0
+bg_color = Color(0.058, 0.035, 0.043, 0.88)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.55, 0.23, 0.23, 0.55)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_primary"]
+content_margin_left = 22.0
+content_margin_top = 14.0
+content_margin_right = 22.0
+content_margin_bottom = 14.0
+bg_color = Color(0.42, 0.13, 0.13, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.92, 0.36, 0.36, 0.95)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_secondary"]
+content_margin_left = 22.0
+content_margin_top = 14.0
+content_margin_right = 22.0
+content_margin_bottom = 14.0
+bg_color = Color(0.14, 0.11, 0.12, 0.94)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.48, 0.36, 0.38, 0.65)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="GameOverScreen" type="Control"]
+process_mode = 3
+visible = false
+layout_direction = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+layout_direction = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.035, 0.015, 0.02, 0.9)
+
+[node name="SafeMargin" type="MarginContainer" parent="."]
+layout_direction = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="CenterContainer" type="CenterContainer" parent="SafeMargin"]
+layout_direction = 1
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="GameOverPanel" type="PanelContainer" parent="SafeMargin/CenterContainer"]
+custom_minimum_size = Vector2(560, 0)
+layout_direction = 1
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="ContentVBox" type="VBoxContainer" parent="SafeMargin/CenterContainer/GameOverPanel"]
+layout_direction = 1
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="TitleLabel" type="Label" parent="SafeMargin/CenterContainer/GameOverPanel/ContentVBox"]
+unique_name_in_owner = true
+layout_direction = 1
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.36, 0.34, 1)
+theme_override_font_sizes/font_size = 40
+text = "GAMEOVER_TITLE"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="CauseLabel" type="Label" parent="SafeMargin/CenterContainer/GameOverPanel/ContentVBox"]
+unique_name_in_owner = true
+layout_direction = 1
+layout_mode = 2
+theme_override_colors/font_color = Color(0.93, 0.89, 0.89, 0.96)
+theme_override_font_sizes/font_size = 19
+text = "GAMEOVER_THIRST"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="StatsPanel" type="PanelContainer" parent="SafeMargin/CenterContainer/GameOverPanel/ContentVBox"]
+layout_direction = 1
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_stats")
+
+[node name="StatsVBox" type="VBoxContainer" parent="SafeMargin/CenterContainer/GameOverPanel/ContentVBox/StatsPanel"]
+layout_direction = 1
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="PhaseLabel" type="Label" parent="SafeMargin/CenterContainer/GameOverPanel/ContentVBox/StatsPanel/StatsVBox"]
+unique_name_in_owner = true
+layout_direction = 1
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.72, 0.72, 0.9)
+theme_override_font_sizes/font_size = 15
+text = "UI_PHASE_72H"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="HoursSurvivedLabel" type="Label" parent="SafeMargin/CenterContainer/GameOverPanel/ContentVBox/StatsPanel/StatsVBox"]
+unique_name_in_owner = true
+layout_direction = 1
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.84, 0.62, 1)
+theme_override_font_sizes/font_size = 30
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ClockSnapshotLabel" type="Label" parent="SafeMargin/CenterContainer/GameOverPanel/ContentVBox/StatsPanel/StatsVBox"]
+unique_name_in_owner = true
+layout_direction = 1
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.7, 0.72, 0.88)
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ActionsHBox" type="HBoxContainer" parent="SafeMargin/CenterContainer/GameOverPanel/ContentVBox"]
+layout_direction = 1
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="BtnRetry" type="Button" parent="SafeMargin/CenterContainer/GameOverPanel/ContentVBox/ActionsHBox"]
+unique_name_in_owner = true
+layout_direction = 1
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_primary")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_primary")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_primary")
+text = "GAMEOVER_RETRY"
+
+[node name="BtnMainMenu" type="Button" parent="SafeMargin/CenterContainer/GameOverPanel/ContentVBox/ActionsHBox"]
+unique_name_in_owner = true
+layout_direction = 1
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_primary")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_primary")
+text = "UI_PAUSE_MAIN_MENU"

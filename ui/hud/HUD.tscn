@@ -1,0 +1,896 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/hud.gd" id="1_hud"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel_dark"]
+bg_color = Color(0.08, 0.09, 0.11, 0.84)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.28, 0.31, 0.36, 0.75)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slot"]
+bg_color = Color(0.13, 0.14, 0.17, 0.90)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.36, 0.39, 0.45, 0.85)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hands_slot"]
+bg_color = Color(0.16, 0.14, 0.12, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.76, 0.56, 0.26, 0.90)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_badge_alert"]
+bg_color = Color(0.55, 0.12, 0.14, 0.92)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.95, 0.34, 0.34, 0.95)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_badge_info"]
+bg_color = Color(0.14, 0.28, 0.44, 0.92)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.42, 0.68, 0.92, 0.90)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_badge_warn"]
+bg_color = Color(0.46, 0.30, 0.10, 0.92)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.92, 0.66, 0.22, 0.92)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="HUD" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+layout_direction = 1
+script = ExtResource("1_hud")
+
+[node name="RootMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+layout_direction = 1
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 16
+
+[node name="MainLayout" type="VBoxContainer" parent="RootMargin"]
+layout_mode = 2
+mouse_filter = 2
+layout_direction = 1
+theme_override_constants/separation = 12
+
+[node name="TopRow" type="HBoxContainer" parent="RootMargin/MainLayout"]
+layout_mode = 2
+mouse_filter = 2
+layout_direction = 1
+theme_override_constants/separation = 16
+
+[node name="TopLeftColumn" type="VBoxContainer" parent="RootMargin/MainLayout/TopRow"]
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 2
+layout_direction = 1
+theme_override_constants/separation = 10
+
+[node name="ClockPanel" type="PanelContainer" parent="RootMargin/MainLayout/TopRow/TopLeftColumn"]
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+mouse_filter = 2
+layout_direction = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel_dark")
+
+[node name="ClockMargin" type="MarginContainer" parent="RootMargin/MainLayout/TopRow/TopLeftColumn/ClockPanel"]
+layout_mode = 2
+mouse_filter = 2
+layout_direction = 1
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 10
+
+[node name="ClockVBox" type="VBoxContainer" parent="RootMargin/MainLayout/TopRow/TopLeftColumn/ClockPanel/ClockMargin"]
+layout_mode = 2
+mouse_filter = 2
+layout_direction = 1
+theme_override_constants/separation = 6
+
+[node name="ClockHeaderRow" type="HBoxContainer" parent="RootMargin/MainLayout/TopRow/TopLeftColumn/ClockPanel/ClockMargin/ClockVBox"]
+layout_mode = 2
+mouse_filter = 2
+layout_direction = 1
+theme_override_constants/separation = 10
+
+[node name="ClockLabel" type="Label" parent="RootMargin/MainLayout/TopRow/TopLeftColumn/ClockPanel/ClockMargin/ClockVBox/ClockHeaderRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 20
+autowrap_mode = 3
+
+[node name="TimeScaleLabel" type="Label" parent="RootMargin/MainLayout/TopRow/TopLeftColumn/ClockPanel/ClockMargin/ClockVBox/ClockHeaderRow"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(44, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.78, 0.34, 1)
+theme_override_font_sizes/font_size = 16
+autowrap_mode = 3
+
+[node name="PhaseRow" type="HBoxContainer" parent="RootMargin/MainLayout/TopRow/TopLeftColumn/ClockPanel/ClockMargin/ClockVBox"]
+layout_mode = 2
+mouse_filter = 2
+layout_direction = 1
+theme_override_constants/separation = 10
+
+[node name="PhaseLabel" type="Label" parent="RootMargin/MainLayout/TopRow/TopLeftColumn/ClockPanel/ClockMargin/ClockVBox/PhaseRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.78, 0.81, 0.86, 1)
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 3
+
+[node name="IsolationProgressLabel" type="Label" parent="RootMargin/MainLayout/TopRow/TopLeftColumn/ClockPanel/ClockMargin/ClockVBox/PhaseRow"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(88, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.62, 0.38, 1)
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 3
+
+[node name="InfraRow" type="HBoxContainer" parent="RootMargin/MainLayout/TopRow/TopLeftColumn/ClockPanel/ClockMargin/ClockVBox"]
+layout_mode = 2
+mouse_filter = 2
+layout_direction = 1
+theme_override_constants/separation = 12
+
+[node name="PowerStatusLabel" type="Label" parent="RootMargin/MainLayout/TopRow/TopLeftColumn/ClockPanel/ClockMargin/ClockVBox/InfraRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+autowrap_mode = 3
+
+[node name="WaterStatusLabel" type="Label" parent="RootMargin/MainLayout/TopRow/TopLeftColumn/ClockPanel/ClockMargin/ClockVBox/InfraRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+autowrap_mode = 3
+
+[node name="VitalsPanel" type="PanelContainer" parent="RootMargin/MainLayout/TopRow/TopLeftColumn"]
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+mouse_filter = 2
+layout_direction = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel_dark")
+
+[node name="VitalsMargin" type="MarginContainer" parent="RootMargin/MainLayout/TopRow/TopLeftColumn/VitalsPanel"]
+layout_mode = 2
+mouse_filter = 2
+layout_direction = 1
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 10
+
+[node name="VitalsVBox" type="VBoxContainer" parent="RootMargin/MainLayout/TopRow/TopLeftColumn/VitalsPanel/VitalsMargin"]
+layout_mode = 2
+mouse_filter = 2
+layout_direction = 1
+theme_override_constants/separation = 8
+
+[node name="ThirstRow" type="HBoxContainer" parent="RootMargin/MainLayout/TopRow/TopLeftColumn/VitalsPanel/VitalsMargin/VitalsVBox"]
+layout_mode = 2
+mouse_filter = 2
+layout_direction = 1
+theme_override_constants/separation = 8
+
+[node name="ThirstNameLabel" type="Label" parent="RootMargin/MainLayout/TopRow/TopLeftColumn/VitalsPanel/VitalsMargin/VitalsVBox/ThirstRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(105, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 3
+
+[node name="ThirstBar" type="ProgressBar" parent="RootMargin/MainLayout/TopRow/TopLeftColumn/VitalsPanel/VitalsMargin/VitalsVBox/ThirstRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(124, 14)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+value = 100.0
+show_percentage = false
+
+[node name="ThirstValueLabel" type="Label" parent="RootMargin/MainLayout/TopRow/TopLeftColumn/VitalsPanel/VitalsMargin/VitalsVBox/ThirstRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 3
+
+[node name="HungerRow" type="HBoxContainer" parent="RootMargin/MainLayout/TopRow/TopLeftColumn/VitalsPanel/VitalsMargin/VitalsVBox"]
+layout_mode = 2
+mouse_filter = 2
+layout_direction = 1
+theme_override_constants/separation = 8
+
+[node name="HungerNameLabel" type="Label" parent="RootMargin/MainLayout/TopRow/TopLeftColumn/VitalsPanel/VitalsMargin/VitalsVBox/HungerRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(105, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 3
+
+[node name="HungerBar" type="ProgressBar" parent="RootMargin/MainLayout/TopRow/TopLeftColumn/VitalsPanel/VitalsMargin/VitalsVBox/HungerRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(124, 14)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+value = 100.0
+show_percentage = false
+
+[node name="HungerValueLabel" type="Label" parent="RootMargin/MainLayout/TopRow/TopLeftColumn/VitalsPanel/VitalsMargin/VitalsVBox/HungerRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 3
+
+[node name="TemperatureRow" type="HBoxContainer" parent="RootMargin/MainLayout/TopRow/TopLeftColumn/VitalsPanel/VitalsMargin/VitalsVBox"]
+layout_mode = 2
+mouse_filter = 2
+layout_direction = 1
+theme_override_constants/separation = 8
+
+[node name="TemperatureNameLabel" type="Label" parent="RootMargin/MainLayout/TopRow/TopLeftColumn/VitalsPanel/VitalsMargin/VitalsVBox/TemperatureRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(105, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 3
+
+[node name="TemperatureBar" type="ProgressBar" parent="RootMargin/MainLayout/TopRow/TopLeftColumn/VitalsPanel/VitalsMargin/VitalsVBox/TemperatureRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(124, 14)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+value = 100.0
+show_percentage = false
+
+[node name="TemperatureValueLabel" type="Label" parent="RootMargin/MainLayout/TopRow/TopLeftColumn/VitalsPanel/VitalsMargin/VitalsVBox/TemperatureRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 3
+
+[node name="FatigueRow" type="HBoxContainer" parent="RootMargin/MainLayout/TopRow/TopLeftColumn/VitalsPanel/VitalsMargin/VitalsVBox"]
+layout_mode = 2
+mouse_filter = 2
+layout_direction = 1
+theme_override_constants/separation = 8
+
+[node name="FatigueNameLabel" type="Label" parent="RootMargin/MainLayout/TopRow/TopLeftColumn/VitalsPanel/VitalsMargin/VitalsVBox/FatigueRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(105, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 3
+
+[node name="FatigueBar" type="ProgressBar" parent="RootMargin/MainLayout/TopRow/TopLeftColumn/VitalsPanel/VitalsMargin/VitalsVBox/FatigueRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(124, 14)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+value = 100.0
+show_percentage = false
+
+[node name="FatigueValueLabel" type="Label" parent="RootMargin/MainLayout/TopRow/TopLeftColumn/VitalsPanel/VitalsMargin/VitalsVBox/FatigueRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 3
+
+[node name="StressRow" type="HBoxContainer" parent="RootMargin/MainLayout/TopRow/TopLeftColumn/VitalsPanel/VitalsMargin/VitalsVBox"]
+layout_mode = 2
+mouse_filter = 2
+layout_direction = 1
+theme_override_constants/separation = 8
+
+[node name="StressNameLabel" type="Label" parent="RootMargin/MainLayout/TopRow/TopLeftColumn/VitalsPanel/VitalsMargin/VitalsVBox/StressRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(105, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 3
+
+[node name="StressBar" type="ProgressBar" parent="RootMargin/MainLayout/TopRow/TopLeftColumn/VitalsPanel/VitalsMargin/VitalsVBox/StressRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(124, 14)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+show_percentage = false
+
+[node name="StressValueLabel" type="Label" parent="RootMargin/MainLayout/TopRow/TopLeftColumn/VitalsPanel/VitalsMargin/VitalsVBox/StressRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 3
+
+[node name="ConditionBadgesRow" type="HBoxContainer" parent="RootMargin/MainLayout/TopRow/TopLeftColumn/VitalsPanel/VitalsMargin/VitalsVBox"]
+layout_mode = 2
+mouse_filter = 2
+layout_direction = 1
+theme_override_constants/separation = 8
+
+[node name="InjuredBadge" type="PanelContainer" parent="RootMargin/MainLayout/TopRow/TopLeftColumn/VitalsPanel/VitalsMargin/VitalsVBox/ConditionBadgesRow"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+layout_direction = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_badge_alert")
+
+[node name="InjuredMargin" type="MarginContainer" parent="RootMargin/MainLayout/TopRow/TopLeftColumn/VitalsPanel/VitalsMargin/VitalsVBox/ConditionBadgesRow/InjuredBadge"]
+layout_mode = 2
+mouse_filter = 2
+layout_direction = 1
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 4
+
+[node name="InjuredLabel" type="Label" parent="RootMargin/MainLayout/TopRow/TopLeftColumn/VitalsPanel/VitalsMargin/VitalsVBox/ConditionBadgesRow/InjuredBadge/InjuredMargin"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="WetBadge" type="PanelContainer" parent="RootMargin/MainLayout/TopRow/TopLeftColumn/VitalsPanel/VitalsMargin/VitalsVBox/ConditionBadgesRow"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+layout_direction = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_badge_info")
+
+[node name="WetMargin" type="MarginContainer" parent="RootMargin/MainLayout/TopRow/TopLeftColumn/VitalsPanel/VitalsMargin/VitalsVBox/ConditionBadgesRow/WetBadge"]
+layout_mode = 2
+mouse_filter = 2
+layout_direction = 1
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 4
+
+[node name="WetLabel" type="Label" parent="RootMargin/MainLayout/TopRow/TopLeftColumn/VitalsPanel/VitalsMargin/VitalsVBox/ConditionBadgesRow/WetBadge/WetMargin"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="HeavyLoadBadge" type="PanelContainer" parent="RootMargin/MainLayout/TopRow/TopLeftColumn/VitalsPanel/VitalsMargin/VitalsVBox/ConditionBadgesRow"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+layout_direction = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_badge_warn")
+
+[node name="HeavyLoadMargin" type="MarginContainer" parent="RootMargin/MainLayout/TopRow/TopLeftColumn/VitalsPanel/VitalsMargin/VitalsVBox/ConditionBadgesRow/HeavyLoadBadge"]
+layout_mode = 2
+mouse_filter = 2
+layout_direction = 1
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 4
+
+[node name="HeavyLoadLabel" type="Label" parent="RootMargin/MainLayout/TopRow/TopLeftColumn/VitalsPanel/VitalsMargin/VitalsVBox/ConditionBadgesRow/HeavyLoadBadge/HeavyLoadMargin"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="TopSpacer" type="Control" parent="RootMargin/MainLayout/TopRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="TopRightColumn" type="VBoxContainer" parent="RootMargin/MainLayout/TopRow"]
+layout_mode = 2
+size_flags_horizontal = 8
+mouse_filter = 2
+layout_direction = 1
+theme_override_constants/separation = 10
+
+[node name="BalancePanel" type="PanelContainer" parent="RootMargin/MainLayout/TopRow/TopRightColumn"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+size_flags_horizontal = 8
+mouse_filter = 2
+layout_direction = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel_dark")
+
+[node name="BalanceMargin" type="MarginContainer" parent="RootMargin/MainLayout/TopRow/TopRightColumn/BalancePanel"]
+layout_mode = 2
+mouse_filter = 2
+layout_direction = 1
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 10
+
+[node name="BalanceLabel" type="Label" parent="RootMargin/MainLayout/TopRow/TopRightColumn/BalancePanel/BalanceMargin"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.56, 0.88, 0.58, 1)
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="NotificationPanel" type="PanelContainer" parent="RootMargin/MainLayout/TopRow/TopRightColumn"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+size_flags_horizontal = 8
+mouse_filter = 0
+layout_direction = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel_dark")
+
+[node name="NotificationMargin" type="MarginContainer" parent="RootMargin/MainLayout/TopRow/TopRightColumn/NotificationPanel"]
+layout_mode = 2
+layout_direction = 1
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 12
+
+[node name="NotificationVBox" type="VBoxContainer" parent="RootMargin/MainLayout/TopRow/TopRightColumn/NotificationPanel/NotificationMargin"]
+layout_mode = 2
+layout_direction = 1
+theme_override_constants/separation = 8
+
+[node name="NotificationHeaderRow" type="HBoxContainer" parent="RootMargin/MainLayout/TopRow/TopRightColumn/NotificationPanel/NotificationMargin/NotificationVBox"]
+layout_mode = 2
+layout_direction = 1
+theme_override_constants/separation = 8
+
+[node name="NotificationTitleLabel" type="Label" parent="RootMargin/MainLayout/TopRow/TopRightColumn/NotificationPanel/NotificationMargin/NotificationVBox/NotificationHeaderRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 15
+autowrap_mode = 3
+
+[node name="NotificationCloseButton" type="Button" parent="RootMargin/MainLayout/TopRow/TopRightColumn/NotificationPanel/NotificationMargin/NotificationVBox/NotificationHeaderRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(72, 28)
+layout_mode = 2
+
+[node name="NotificationBodyLabel" type="Label" parent="RootMargin/MainLayout/TopRow/TopRightColumn/NotificationPanel/NotificationMargin/NotificationVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.90, 0.91, 0.94, 1)
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 3
+
+[node name="CenterSpacer" type="Control" parent="RootMargin/MainLayout"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="BottomColumn" type="VBoxContainer" parent="RootMargin/MainLayout"]
+layout_mode = 2
+mouse_filter = 2
+layout_direction = 1
+theme_override_constants/separation = 8
+alignment = 2
+
+[node name="DialogPanel" type="PanelContainer" parent="RootMargin/MainLayout/BottomColumn"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(460, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+layout_direction = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel_dark")
+
+[node name="DialogMargin" type="MarginContainer" parent="RootMargin/MainLayout/BottomColumn/DialogPanel"]
+layout_mode = 2
+mouse_filter = 2
+layout_direction = 1
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 10
+
+[node name="DialogLabel" type="Label" parent="RootMargin/MainLayout/BottomColumn/DialogPanel/DialogMargin"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.92, 0.80, 1)
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="SubtitlePanel" type="PanelContainer" parent="RootMargin/MainLayout/BottomColumn"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(560, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+layout_direction = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel_dark")
+
+[node name="SubtitleMargin" type="MarginContainer" parent="RootMargin/MainLayout/BottomColumn/SubtitlePanel"]
+layout_mode = 2
+mouse_filter = 2
+layout_direction = 1
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 10
+
+[node name="SubtitleLabel" type="Label" parent="RootMargin/MainLayout/BottomColumn/SubtitlePanel/SubtitleMargin"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.88, 0.56, 1)
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="InventoryBarPanel" type="PanelContainer" parent="RootMargin/MainLayout/BottomColumn"]
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 0
+layout_direction = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel_dark")
+
+[node name="InventoryMargin" type="MarginContainer" parent="RootMargin/MainLayout/BottomColumn/InventoryBarPanel"]
+layout_mode = 2
+layout_direction = 1
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 10
+
+[node name="InventoryHBox" type="HBoxContainer" parent="RootMargin/MainLayout/BottomColumn/InventoryBarPanel/InventoryMargin"]
+layout_mode = 2
+layout_direction = 1
+theme_override_constants/separation = 16
+
+[node name="PocketsSection" type="VBoxContainer" parent="RootMargin/MainLayout/BottomColumn/InventoryBarPanel/InventoryMargin/InventoryHBox"]
+layout_mode = 2
+layout_direction = 1
+theme_override_constants/separation = 6
+
+[node name="PocketsHeaderRow" type="HBoxContainer" parent="RootMargin/MainLayout/BottomColumn/InventoryBarPanel/InventoryMargin/InventoryHBox/PocketsSection"]
+layout_mode = 2
+layout_direction = 1
+theme_override_constants/separation = 8
+
+[node name="PocketsTitleLabel" type="Label" parent="RootMargin/MainLayout/BottomColumn/InventoryBarPanel/InventoryMargin/InventoryHBox/PocketsSection/PocketsHeaderRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.76, 0.80, 0.86, 1)
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 3
+
+[node name="PocketsCountLabel" type="Label" parent="RootMargin/MainLayout/BottomColumn/InventoryBarPanel/InventoryMargin/InventoryHBox/PocketsSection/PocketsHeaderRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.68, 0.72, 0.78, 1)
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 3
+
+[node name="PocketsSlotsRow" type="HBoxContainer" parent="RootMargin/MainLayout/BottomColumn/InventoryBarPanel/InventoryMargin/InventoryHBox/PocketsSection"]
+layout_mode = 2
+layout_direction = 1
+theme_override_constants/separation = 8
+
+[node name="PocketSlot0" type="PanelContainer" parent="RootMargin/MainLayout/BottomColumn/InventoryBarPanel/InventoryMargin/InventoryHBox/PocketsSection/PocketsSlotsRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 62)
+layout_mode = 2
+mouse_filter = 0
+layout_direction = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_slot")
+
+[node name="Margin" type="MarginContainer" parent="RootMargin/MainLayout/BottomColumn/InventoryBarPanel/InventoryMargin/InventoryHBox/PocketsSection/PocketsSlotsRow/PocketSlot0"]
+layout_mode = 2
+mouse_filter = 2
+layout_direction = 1
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 6
+
+[node name="VBox" type="VBoxContainer" parent="RootMargin/MainLayout/BottomColumn/InventoryBarPanel/InventoryMargin/InventoryHBox/PocketsSection/PocketsSlotsRow/PocketSlot0/Margin"]
+layout_mode = 2
+mouse_filter = 2
+layout_direction = 1
+alignment = 1
+
+[node name="PocketIcon0" type="TextureRect" parent="RootMargin/MainLayout/BottomColumn/InventoryBarPanel/InventoryMargin/InventoryHBox/PocketsSection/PocketsSlotsRow/PocketSlot0/Margin/VBox"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PocketLabel0" type="Label" parent="RootMargin/MainLayout/BottomColumn/InventoryBarPanel/InventoryMargin/InventoryHBox/PocketsSection/PocketsSlotsRow/PocketSlot0/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="PocketSlot1" type="PanelContainer" parent="RootMargin/MainLayout/BottomColumn/InventoryBarPanel/InventoryMargin/InventoryHBox/PocketsSection/PocketsSlotsRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 62)
+layout_mode = 2
+mouse_filter = 0
+layout_direction = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_slot")
+
+[node name="Margin" type="MarginContainer" parent="RootMargin/MainLayout/BottomColumn/InventoryBarPanel/InventoryMargin/InventoryHBox/PocketsSection/PocketsSlotsRow/PocketSlot1"]
+layout_mode = 2
+mouse_filter = 2
+layout_direction = 1
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 6
+
+[node name="VBox" type="VBoxContainer" parent="RootMargin/MainLayout/BottomColumn/InventoryBarPanel/InventoryMargin/InventoryHBox/PocketsSection/PocketsSlotsRow/PocketSlot1/Margin"]
+layout_mode = 2
+mouse_filter = 2
+layout_direction = 1
+alignment = 1
+
+[node name="PocketIcon1" type="TextureRect" parent="RootMargin/MainLayout/BottomColumn/InventoryBarPanel/InventoryMargin/InventoryHBox/PocketsSection/PocketsSlotsRow/PocketSlot1/Margin/VBox"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PocketLabel1" type="Label" parent="RootMargin/MainLayout/BottomColumn/InventoryBarPanel/InventoryMargin/InventoryHBox/PocketsSection/PocketsSlotsRow/PocketSlot1/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="PocketSlot2" type="PanelContainer" parent="RootMargin/MainLayout/BottomColumn/InventoryBarPanel/InventoryMargin/InventoryHBox/PocketsSection/PocketsSlotsRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 62)
+layout_mode = 2
+mouse_filter = 0
+layout_direction = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_slot")
+
+[node name="Margin" type="MarginContainer" parent="RootMargin/MainLayout/BottomColumn/InventoryBarPanel/InventoryMargin/InventoryHBox/PocketsSection/PocketsSlotsRow/PocketSlot2"]
+layout_mode = 2
+mouse_filter = 2
+layout_direction = 1
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 6
+
+[node name="VBox" type="VBoxContainer" parent="RootMargin/MainLayout/BottomColumn/InventoryBarPanel/InventoryMargin/InventoryHBox/PocketsSection/PocketsSlotsRow/PocketSlot2/Margin"]
+layout_mode = 2
+mouse_filter = 2
+layout_direction = 1
+alignment = 1
+
+[node name="PocketIcon2" type="TextureRect" parent="RootMargin/MainLayout/BottomColumn/InventoryBarPanel/InventoryMargin/InventoryHBox/PocketsSection/PocketsSlotsRow/PocketSlot2/Margin/VBox"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PocketLabel2" type="Label" parent="RootMargin/MainLayout/BottomColumn/InventoryBarPanel/InventoryMargin/InventoryHBox/PocketsSection/PocketsSlotsRow/PocketSlot2/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="PocketSlot3" type="PanelContainer" parent="RootMargin/MainLayout/BottomColumn/InventoryBarPanel/InventoryMargin/InventoryHBox/PocketsSection/PocketsSlotsRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 62)
+layout_mode = 2
+mouse_filter = 0
+layout_direction = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_slot")
+
+[node name="Margin" type="MarginContainer" parent="RootMargin/MainLayout/BottomColumn/InventoryBarPanel/InventoryMargin/InventoryHBox/PocketsSection/PocketsSlotsRow/PocketSlot3"]
+layout_mode = 2
+mouse_filter = 2
+layout_direction = 1
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 6
+
+[node name="VBox" type="VBoxContainer" parent="RootMargin/MainLayout/BottomColumn/InventoryBarPanel/InventoryMargin/InventoryHBox/PocketsSection/PocketsSlotsRow/PocketSlot3/Margin"]
+layout_mode = 2
+mouse_filter = 2
+layout_direction = 1
+alignment = 1
+
+[node name="PocketIcon3" type="TextureRect" parent="RootMargin/MainLayout/BottomColumn/InventoryBarPanel/InventoryMargin/InventoryHBox/PocketsSection/PocketsSlotsRow/PocketSlot3/Margin/VBox"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PocketLabel3" type="Label" parent="RootMargin/MainLayout/BottomColumn/InventoryBarPanel/InventoryMargin/InventoryHBox/PocketsSection/PocketsSlotsRow/PocketSlot3/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="InventorySeparator" type="VSeparator" parent="RootMargin/MainLayout/BottomColumn/InventoryBarPanel/InventoryMargin/InventoryHBox"]
+layout_mode = 2
+
+[node name="HandsSection" type="VBoxContainer" parent="RootMargin/MainLayout/BottomColumn/InventoryBarPanel/InventoryMargin/InventoryHBox"]
+layout_mode = 2
+layout_direction = 1
+theme_override_constants/separation = 6
+
+[node name="HandsTitleLabel" type="Label" parent="RootMargin/MainLayout/BottomColumn/InventoryBarPanel/InventoryMargin/InventoryHBox/HandsSection"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.74, 0.42, 1)
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 3
+
+[node name="HandsSlotPanel" type="PanelContainer" parent="RootMargin/MainLayout/BottomColumn/InventoryBarPanel/InventoryMargin/InventoryHBox/HandsSection"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 62)
+layout_mode = 2
+mouse_filter = 0
+layout_direction = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_hands_slot")
+
+[node name="HandsSlotMargin" type="MarginContainer" parent="RootMargin/MainLayout/BottomColumn/InventoryBarPanel/InventoryMargin/InventoryHBox/HandsSection/HandsSlotPanel"]
+layout_mode = 2
+mouse_filter = 2
+layout_direction = 1
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 6
+
+[node name="HandsSlotVBox" type="VBoxContainer" parent="RootMargin/MainLayout/BottomColumn/InventoryBarPanel/InventoryMargin/InventoryHBox/HandsSection/HandsSlotPanel/HandsSlotMargin"]
+layout_mode = 2
+mouse_filter = 2
+layout_direction = 1
+alignment = 1
+
+[node name="HandsIconRect" type="TextureRect" parent="RootMargin/MainLayout/BottomColumn/InventoryBarPanel/InventoryMargin/InventoryHBox/HandsSection/HandsSlotPanel/HandsSlotMargin/HandsSlotVBox"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HandsItemLabel" type="Label" parent="RootMargin/MainLayout/BottomColumn/InventoryBarPanel/InventoryMargin/InventoryHBox/HandsSection/HandsSlotPanel/HandsSlotMargin/HandsSlotVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="HandsDetailLabel" type="Label" parent="RootMargin/MainLayout/BottomColumn/InventoryBarPanel/InventoryMargin/InventoryHBox/HandsSection/HandsSlotPanel/HandsSlotMargin/HandsSlotVBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.58, 0.84, 0.96, 1)
+theme_override_font_sizes/font_size = 11
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="SubtitleTimer" type="Timer" parent="."]
+unique_name_in_owner = true
+one_shot = true
+
+[node name="DialogTimer" type="Timer" parent="."]
+unique_name_in_owner = true
+one_shot = true
+
+[node name="NotificationTimer" type="Timer" parent="."]
+unique_name_in_owner = true
+one_shot = true

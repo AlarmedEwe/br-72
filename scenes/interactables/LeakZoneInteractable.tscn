@@ -1,0 +1,35 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/interactables/leak_zone_interactable.gd" id="1_script"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_greybox"]
+transparency = 1
+albedo_color = Color(0.24, 0.48, 0.72, 0.65)
+roughness = 0.3
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_puddle"]
+material = SubResource("StandardMaterial3D_greybox")
+top_radius = 0.55
+bottom_radius = 0.58
+height = 0.05
+radial_segments = 16
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_col"]
+height = 0.55
+radius = 0.62
+
+[node name="LeakZoneInteractable" type="StaticBody3D"]
+collision_layer = 4
+script = ExtResource("1_script")
+display_name_key = "EVENT_LIVING_ROOM_LEAK_TITLE"
+room_id = "living_room"
+interaction_distance = 1.7
+radial_menu_y_offset = 0.55
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0)
+mesh = SubResource("CylinderMesh_puddle")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.275, 0)
+shape = SubResource("CylinderShape3D_col")

@@ -1,0 +1,41 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/interactables/candle_interactable.gd" id="1_script"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_greybox"]
+albedo_color = Color(0.95, 0.91, 0.8, 1)
+roughness = 0.75
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_candle"]
+material = SubResource("StandardMaterial3D_greybox")
+top_radius = 0.05
+bottom_radius = 0.06
+height = 0.22
+radial_segments = 10
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_col"]
+height = 0.34
+radius = 0.18
+
+[node name="CandleInteractable" type="StaticBody3D"]
+collision_layer = 4
+script = ExtResource("1_script")
+display_name_key = "ITEM_CANDLES_PACK_NAME"
+room_id = "living_room"
+interaction_distance = 1.6
+radial_menu_y_offset = 0.55
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11, 0)
+mesh = SubResource("CylinderMesh_candle")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17, 0)
+shape = SubResource("CylinderShape3D_col")
+
+[node name="CandleLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+visible = false
+light_color = Color(1, 0.74, 0.38, 1)
+light_energy = 1.4
+omni_range = 4.5

@@ -1,0 +1,234 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/radio_tuner_ui.gd" id="1_radio"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_chassis"]
+bg_color = Color(0.11, 0.1, 0.09, 0.97)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.68, 0.56, 0.38, 0.92)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_color = Color(0, 0, 0, 0.6)
+shadow_size = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dial"]
+bg_color = Color(0.07, 0.08, 0.07, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.45, 0.52, 0.4, 0.85)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_transcript"]
+bg_color = Color(0.06, 0.07, 0.08, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.36, 0.4, 0.44, 0.85)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="RadioTunerUI" type="Control"]
+layout_direction = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_radio")
+
+[node name="DimBackdrop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.58)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_direction = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RadioPanel" type="PanelContainer" parent="CenterContainer"]
+layout_direction = 1
+layout_mode = 2
+custom_minimum_size = Vector2(720, 480)
+theme_override_styles/panel = SubResource("StyleBoxFlat_chassis")
+
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/RadioPanel"]
+layout_direction = 1
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 20
+
+[node name="RootVBox" type="VBoxContainer" parent="CenterContainer/RadioPanel/MarginContainer"]
+layout_direction = 1
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="HeaderRow" type="HBoxContainer" parent="CenterContainer/RadioPanel/MarginContainer/RootVBox"]
+layout_direction = 1
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/RadioPanel/MarginContainer/RootVBox/HeaderRow"]
+layout_direction = 1
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.95, 0.84, 0.58, 1)
+theme_override_font_sizes/font_size = 24
+autowrap_mode = 3
+
+[node name="CloseButton" type="Button" parent="CenterContainer/RadioPanel/MarginContainer/RootVBox/HeaderRow"]
+layout_direction = 1
+layout_mode = 2
+custom_minimum_size = Vector2(130, 42)
+autowrap_mode = 3
+
+[node name="BatteryRow" type="HBoxContainer" parent="CenterContainer/RadioPanel/MarginContainer/RootVBox"]
+layout_direction = 1
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="BatteryLabel" type="Label" parent="CenterContainer/RadioPanel/MarginContainer/RootVBox/BatteryRow"]
+layout_direction = 1
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 16
+autowrap_mode = 3
+
+[node name="BatteryBar" type="ProgressBar" parent="CenterContainer/RadioPanel/MarginContainer/RootVBox/BatteryRow"]
+layout_mode = 2
+custom_minimum_size = Vector2(180, 24)
+size_flags_vertical = 4
+max_value = 100.0
+value = 100.0
+show_percentage = false
+
+[node name="RechargeButton" type="Button" parent="CenterContainer/RadioPanel/MarginContainer/RootVBox/BatteryRow"]
+layout_direction = 1
+layout_mode = 2
+custom_minimum_size = Vector2(190, 42)
+autowrap_mode = 3
+
+[node name="DialPanel" type="PanelContainer" parent="CenterContainer/RadioPanel/MarginContainer/RootVBox"]
+layout_direction = 1
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dial")
+
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/RadioPanel/MarginContainer/RootVBox/DialPanel"]
+layout_direction = 1
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 14
+
+[node name="DialVBox" type="VBoxContainer" parent="CenterContainer/RadioPanel/MarginContainer/RootVBox/DialPanel/MarginContainer"]
+layout_direction = 1
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="DialBar" type="ProgressBar" parent="CenterContainer/RadioPanel/MarginContainer/RootVBox/DialPanel/MarginContainer/DialVBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 18)
+max_value = 100.0
+value = 0.0
+show_percentage = false
+
+[node name="SignalStatusLabel" type="Label" parent="CenterContainer/RadioPanel/MarginContainer/RootVBox/DialPanel/MarginContainer/DialVBox"]
+layout_direction = 1
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 16
+autowrap_mode = 3
+
+[node name="StationButtonsRow" type="HBoxContainer" parent="CenterContainer/RadioPanel/MarginContainer/RootVBox/DialPanel/MarginContainer/DialVBox"]
+layout_direction = 1
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="StationOffButton" type="Button" parent="CenterContainer/RadioPanel/MarginContainer/RootVBox/DialPanel/MarginContainer/DialVBox/StationButtonsRow"]
+layout_direction = 1
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 46)
+toggle_mode = true
+autowrap_mode = 3
+
+[node name="StationCivilDefenseButton" type="Button" parent="CenterContainer/RadioPanel/MarginContainer/RootVBox/DialPanel/MarginContainer/DialVBox/StationButtonsRow"]
+layout_direction = 1
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 46)
+toggle_mode = true
+autowrap_mode = 3
+
+[node name="StationMusicButton" type="Button" parent="CenterContainer/RadioPanel/MarginContainer/RootVBox/DialPanel/MarginContainer/DialVBox/StationButtonsRow"]
+layout_direction = 1
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 46)
+toggle_mode = true
+autowrap_mode = 3
+
+[node name="TranscriptPanel" type="PanelContainer" parent="CenterContainer/RadioPanel/MarginContainer/RootVBox"]
+layout_direction = 1
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_transcript")
+
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/RadioPanel/MarginContainer/RootVBox/TranscriptPanel"]
+layout_direction = 1
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 14
+
+[node name="TranscriptScroll" type="ScrollContainer" parent="CenterContainer/RadioPanel/MarginContainer/RootVBox/TranscriptPanel/MarginContainer"]
+layout_direction = 1
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="TranscriptLabel" type="RichTextLabel" parent="CenterContainer/RadioPanel/MarginContainer/RootVBox/TranscriptPanel/MarginContainer/TranscriptScroll"]
+layout_direction = 1
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_font_sizes/normal_font_size = 17
+bbcode_enabled = false
+fit_content = true
+scroll_active = false
+autowrap_mode = 3
+
+[node name="FeedbackLabel" type="Label" parent="CenterContainer/RadioPanel/MarginContainer/RootVBox"]
+visible = false
+layout_direction = 1
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.45, 0.36, 1)
+theme_override_font_sizes/font_size = 15
+autowrap_mode = 3

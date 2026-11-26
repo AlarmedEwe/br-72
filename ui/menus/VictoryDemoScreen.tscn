@@ -1,0 +1,222 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/victory_demo_screen.gd" id="1_script"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card"]
+content_margin_left = 40.0
+content_margin_top = 36.0
+content_margin_right = 40.0
+content_margin_bottom = 36.0
+bg_color = Color(0.067, 0.086, 0.114, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.84, 0.67, 0.31, 0.85)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_size = 18
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_radio_box"]
+content_margin_left = 20.0
+content_margin_top = 16.0
+content_margin_right = 20.0
+content_margin_bottom = 16.0
+bg_color = Color(0.039, 0.055, 0.075, 0.92)
+border_width_left = 3
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.45, 0.72, 0.82, 0.72)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_primary"]
+content_margin_left = 22.0
+content_margin_top = 14.0
+content_margin_right = 22.0
+content_margin_bottom = 14.0
+bg_color = Color(0.24, 0.19, 0.09, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.92, 0.72, 0.3, 0.95)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_secondary"]
+content_margin_left = 22.0
+content_margin_top = 14.0
+content_margin_right = 22.0
+content_margin_bottom = 14.0
+bg_color = Color(0.11, 0.14, 0.18, 0.94)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.42, 0.49, 0.58, 0.65)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="VictoryDemoScreen" type="Control"]
+process_mode = 3
+visible = false
+layout_direction = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+layout_direction = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.024, 0.031, 0.047, 0.94)
+
+[node name="SafeMargin" type="MarginContainer" parent="."]
+layout_direction = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="CenterContainer" type="CenterContainer" parent="SafeMargin"]
+layout_direction = 1
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="VictoryPanel" type="PanelContainer" parent="SafeMargin/CenterContainer"]
+custom_minimum_size = Vector2(620, 0)
+layout_direction = 1
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="ContentVBox" type="VBoxContainer" parent="SafeMargin/CenterContainer/VictoryPanel"]
+layout_direction = 1
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="ProgressBadgeLabel" type="Label" parent="SafeMargin/CenterContainer/VictoryPanel/ContentVBox"]
+unique_name_in_owner = true
+layout_direction = 1
+layout_mode = 2
+theme_override_colors/font_color = Color(0.56, 0.82, 0.91, 0.95)
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="HeaderVBox" type="VBoxContainer" parent="SafeMargin/CenterContainer/VictoryPanel/ContentVBox"]
+layout_direction = 1
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="TitleLabel" type="Label" parent="SafeMargin/CenterContainer/VictoryPanel/ContentVBox/HeaderVBox"]
+unique_name_in_owner = true
+layout_direction = 1
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.84, 0.56, 1)
+theme_override_font_sizes/font_size = 38
+text = "VICTORY_TITLE"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="SubtitleLabel" type="Label" parent="SafeMargin/CenterContainer/VictoryPanel/ContentVBox/HeaderVBox"]
+unique_name_in_owner = true
+layout_direction = 1
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.82, 0.88, 0.92)
+theme_override_font_sizes/font_size = 20
+text = "VICTORY_SUBTITLE"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="RadioPanel" type="PanelContainer" parent="SafeMargin/CenterContainer/VictoryPanel/ContentVBox"]
+layout_direction = 1
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_radio_box")
+
+[node name="RadioTransmissionLabel" type="Label" parent="SafeMargin/CenterContainer/VictoryPanel/ContentVBox/RadioPanel"]
+unique_name_in_owner = true
+layout_direction = 1
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72, 0.88, 0.94, 0.96)
+theme_override_font_sizes/font_size = 15
+text = "RADIO_FINAL_SIREN"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="BodyLabel" type="Label" parent="SafeMargin/CenterContainer/VictoryPanel/ContentVBox"]
+unique_name_in_owner = true
+layout_direction = 1
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.92, 0.95, 0.96)
+theme_override_font_sizes/font_size = 18
+text = "VICTORY_BODY"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="HookSeparator" type="HSeparator" parent="SafeMargin/CenterContainer/VictoryPanel/ContentVBox"]
+layout_direction = 1
+layout_mode = 2
+
+[node name="DemoHookLabel" type="Label" parent="SafeMargin/CenterContainer/VictoryPanel/ContentVBox"]
+unique_name_in_owner = true
+layout_direction = 1
+layout_mode = 2
+theme_override_colors/font_color = Color(0.93, 0.78, 0.48, 0.95)
+theme_override_font_sizes/font_size = 16
+text = "VICTORY_DEMO_HOOK"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ActionsHBox" type="HBoxContainer" parent="SafeMargin/CenterContainer/VictoryPanel/ContentVBox"]
+layout_direction = 1
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="BtnPlayAgain" type="Button" parent="SafeMargin/CenterContainer/VictoryPanel/ContentVBox/ActionsHBox"]
+unique_name_in_owner = true
+layout_direction = 1
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_primary")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_primary")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_primary")
+text = "UI_MENU_NEW_GAME"
+
+[node name="BtnMainMenu" type="Button" parent="SafeMargin/CenterContainer/VictoryPanel/ContentVBox/ActionsHBox"]
+unique_name_in_owner = true
+layout_direction = 1
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_primary")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_primary")
+text = "UI_PAUSE_MAIN_MENU"

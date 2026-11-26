@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/interactables/fridge_interactable.gd" id="1_script"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_greybox"]
+albedo_color = Color(0.86, 0.88, 0.9, 1)
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="BoxMesh_fridge"]
+material = SubResource("StandardMaterial3D_greybox")
+size = Vector3(0.78, 1.85, 0.72)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_col"]
+size = Vector3(0.82, 1.88, 0.76)
+
+[node name="FridgeInteractable" type="StaticBody3D"]
+collision_layer = 4
+script = ExtResource("1_script")
+display_name_key = "UI_CONTAINER_FRIDGE"
+room_id = "kitchen"
+interaction_distance = 1.7
+radial_menu_y_offset = 1.3
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.925, 0)
+mesh = SubResource("BoxMesh_fridge")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.94, 0)
+shape = SubResource("BoxShape3D_col")

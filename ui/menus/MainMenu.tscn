@@ -1,0 +1,367 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="1_script"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card"]
+content_margin_left = 36.0
+content_margin_top = 32.0
+content_margin_right = 36.0
+content_margin_bottom = 32.0
+bg_color = Color(0.082, 0.098, 0.122, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.831, 0.62, 0.255, 0.72)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_size = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_subpanel"]
+content_margin_left = 20.0
+content_margin_top = 16.0
+content_margin_right = 20.0
+content_margin_bottom = 16.0
+bg_color = Color(0.055, 0.067, 0.086, 0.85)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.32, 0.37, 0.44, 0.55)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_normal"]
+content_margin_left = 22.0
+content_margin_top = 14.0
+content_margin_right = 22.0
+content_margin_bottom = 14.0
+bg_color = Color(0.133, 0.157, 0.196, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.45, 0.5, 0.58, 0.6)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_active"]
+content_margin_left = 22.0
+content_margin_top = 14.0
+content_margin_right = 22.0
+content_margin_bottom = 14.0
+bg_color = Color(0.24, 0.19, 0.09, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.91, 0.69, 0.28, 0.95)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="MainMenu" type="Control"]
+process_mode = 3
+layout_direction = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+layout_direction = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.039, 0.047, 0.063, 0.92)
+
+[node name="SafeMargin" type="MarginContainer" parent="."]
+layout_direction = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="CenterContainer" type="CenterContainer" parent="SafeMargin"]
+layout_direction = 1
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="MenuPanel" type="PanelContainer" parent="SafeMargin/CenterContainer"]
+custom_minimum_size = Vector2(540, 0)
+layout_direction = 1
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="ContentVBox" type="VBoxContainer" parent="SafeMargin/CenterContainer/MenuPanel"]
+layout_direction = 1
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="HeaderVBox" type="VBoxContainer" parent="SafeMargin/CenterContainer/MenuPanel/ContentVBox"]
+layout_direction = 1
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TitleLabel" type="Label" parent="SafeMargin/CenterContainer/MenuPanel/ContentVBox/HeaderVBox"]
+unique_name_in_owner = true
+layout_direction = 1
+layout_mode = 2
+theme_override_colors/font_color = Color(0.953, 0.851, 0.62, 1)
+theme_override_font_sizes/font_size = 44
+text = "UI_GAME_TITLE"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="SubtitleLabel" type="Label" parent="SafeMargin/CenterContainer/MenuPanel/ContentVBox/HeaderVBox"]
+unique_name_in_owner = true
+layout_direction = 1
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.8, 0.86, 0.92)
+theme_override_font_sizes/font_size = 18
+text = "UI_GAME_SUBTITLE"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="HeaderSeparator" type="HSeparator" parent="SafeMargin/CenterContainer/MenuPanel/ContentVBox"]
+layout_direction = 1
+layout_mode = 2
+
+[node name="LanguagePanel" type="PanelContainer" parent="SafeMargin/CenterContainer/MenuPanel/ContentVBox"]
+layout_direction = 1
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_subpanel")
+
+[node name="LanguageVBox" type="VBoxContainer" parent="SafeMargin/CenterContainer/MenuPanel/ContentVBox/LanguagePanel"]
+layout_direction = 1
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="LanguageHeaderLabel" type="Label" parent="SafeMargin/CenterContainer/MenuPanel/ContentVBox/LanguagePanel/LanguageVBox"]
+unique_name_in_owner = true
+layout_direction = 1
+layout_mode = 2
+theme_override_colors/font_color = Color(0.84, 0.87, 0.92, 0.9)
+theme_override_font_sizes/font_size = 15
+text = "UI_MENU_LANGUAGE"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="LanguageHBox" type="HBoxContainer" parent="SafeMargin/CenterContainer/MenuPanel/ContentVBox/LanguagePanel/LanguageVBox"]
+layout_direction = 1
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="BtnLangPtBr" type="Button" parent="SafeMargin/CenterContainer/MenuPanel/ContentVBox/LanguagePanel/LanguageVBox/LanguageHBox"]
+unique_name_in_owner = true
+layout_direction = 1
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_active")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_active")
+toggle_mode = true
+text = "UI_LANG_PT_BR"
+
+[node name="BtnLangEn" type="Button" parent="SafeMargin/CenterContainer/MenuPanel/ContentVBox/LanguagePanel/LanguageVBox/LanguageHBox"]
+unique_name_in_owner = true
+layout_direction = 1
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_active")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_active")
+toggle_mode = true
+text = "UI_LANG_EN"
+
+[node name="BtnLangEs" type="Button" parent="SafeMargin/CenterContainer/MenuPanel/ContentVBox/LanguagePanel/LanguageVBox/LanguageHBox"]
+unique_name_in_owner = true
+layout_direction = 1
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_active")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_active")
+toggle_mode = true
+text = "UI_LANG_ES"
+
+[node name="ActionsVBox" type="VBoxContainer" parent="SafeMargin/CenterContainer/MenuPanel/ContentVBox"]
+layout_direction = 1
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="BtnStart" type="Button" parent="SafeMargin/CenterContainer/MenuPanel/ContentVBox/ActionsVBox"]
+unique_name_in_owner = true
+layout_direction = 1
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_active")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_active")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_active")
+text = "UI_MENU_NEW_GAME"
+
+[node name="BtnCredits" type="Button" parent="SafeMargin/CenterContainer/MenuPanel/ContentVBox/ActionsVBox"]
+unique_name_in_owner = true
+layout_direction = 1
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_active")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_active")
+text = "UI_MENU_CREDITS"
+
+[node name="BtnQuit" type="Button" parent="SafeMargin/CenterContainer/MenuPanel/ContentVBox/ActionsVBox"]
+unique_name_in_owner = true
+layout_direction = 1
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_active")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_active")
+text = "UI_MENU_QUIT"
+
+[node name="FooterSeparator" type="HSeparator" parent="SafeMargin/CenterContainer/MenuPanel/ContentVBox"]
+layout_direction = 1
+layout_mode = 2
+
+[node name="ControlsHintLabel" type="Label" parent="SafeMargin/CenterContainer/MenuPanel/ContentVBox"]
+unique_name_in_owner = true
+layout_direction = 1
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.71, 0.78, 0.85)
+theme_override_font_sizes/font_size = 13
+text = "UI_PAUSE_CONTROLS_HINT"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="CreditsOverlay" type="Control" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_direction = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CreditsDimmer" type="ColorRect" parent="CreditsOverlay"]
+layout_direction = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.015, 0.02, 0.03, 0.82)
+
+[node name="CreditsMargin" type="MarginContainer" parent="CreditsOverlay"]
+layout_direction = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="CreditsCenter" type="CenterContainer" parent="CreditsOverlay/CreditsMargin"]
+layout_direction = 1
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="CreditsPanel" type="PanelContainer" parent="CreditsOverlay/CreditsMargin/CreditsCenter"]
+custom_minimum_size = Vector2(520, 0)
+layout_direction = 1
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="CreditsVBox" type="VBoxContainer" parent="CreditsOverlay/CreditsMargin/CreditsCenter/CreditsPanel"]
+layout_direction = 1
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="CreditsTitleLabel" type="Label" parent="CreditsOverlay/CreditsMargin/CreditsCenter/CreditsPanel/CreditsVBox"]
+unique_name_in_owner = true
+layout_direction = 1
+layout_mode = 2
+theme_override_colors/font_color = Color(0.953, 0.851, 0.62, 1)
+theme_override_font_sizes/font_size = 28
+text = "UI_MENU_CREDITS"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="CreditsGameLabel" type="Label" parent="CreditsOverlay/CreditsMargin/CreditsCenter/CreditsPanel/CreditsVBox"]
+unique_name_in_owner = true
+layout_direction = 1
+layout_mode = 2
+theme_override_colors/font_color = Color(0.86, 0.9, 0.95, 1)
+theme_override_font_sizes/font_size = 20
+text = "UI_GAME_TITLE"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="CreditsBodyLabel" type="Label" parent="CreditsOverlay/CreditsMargin/CreditsCenter/CreditsPanel/CreditsVBox"]
+unique_name_in_owner = true
+layout_direction = 1
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.82, 0.88, 0.95)
+theme_override_font_sizes/font_size = 16
+text = "VICTORY_DEMO_HOOK"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="CreditsControlsLabel" type="Label" parent="CreditsOverlay/CreditsMargin/CreditsCenter/CreditsPanel/CreditsVBox"]
+unique_name_in_owner = true
+layout_direction = 1
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.71, 0.78, 0.85)
+theme_override_font_sizes/font_size = 14
+text = "UI_PAUSE_CONTROLS_HINT"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="BtnCloseCredits" type="Button" parent="CreditsOverlay/CreditsMargin/CreditsCenter/CreditsPanel/CreditsVBox"]
+unique_name_in_owner = true
+layout_direction = 1
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_active")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_active")
+text = "UI_BTN_CLOSE"

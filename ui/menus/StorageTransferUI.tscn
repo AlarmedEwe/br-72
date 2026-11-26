@@ -1,0 +1,301 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/storage_transfer_ui.gd" id="1_storage"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_main"]
+bg_color = Color(0.08, 0.09, 0.11, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.72, 0.63, 0.45, 0.9)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_size = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_subpanel"]
+bg_color = Color(0.12, 0.13, 0.16, 0.92)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.35, 0.38, 0.44, 0.85)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_banner"]
+bg_color = Color(0.1, 0.15, 0.2, 0.92)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.42, 0.72, 0.88, 0.85)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="StorageTransferUI" type="Control"]
+layout_direction = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_storage")
+
+[node name="DimBackdrop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.58)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_direction = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MainPanel" type="PanelContainer" parent="CenterContainer"]
+layout_direction = 1
+layout_mode = 2
+custom_minimum_size = Vector2(920, 560)
+theme_override_styles/panel = SubResource("StyleBoxFlat_main")
+
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/MainPanel"]
+layout_direction = 1
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 20
+
+[node name="RootVBox" type="VBoxContainer" parent="CenterContainer/MainPanel/MarginContainer"]
+layout_direction = 1
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="HeaderRow" type="HBoxContainer" parent="CenterContainer/MainPanel/MarginContainer/RootVBox"]
+layout_direction = 1
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/MainPanel/MarginContainer/RootVBox/HeaderRow"]
+layout_direction = 1
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.95, 0.87, 0.68, 1)
+theme_override_font_sizes/font_size = 24
+autowrap_mode = 3
+
+[node name="CloseButton" type="Button" parent="CenterContainer/MainPanel/MarginContainer/RootVBox/HeaderRow"]
+layout_direction = 1
+layout_mode = 2
+custom_minimum_size = Vector2(140, 42)
+autowrap_mode = 3
+
+[node name="FridgeColdPanel" type="PanelContainer" parent="CenterContainer/MainPanel/MarginContainer/RootVBox"]
+visible = false
+layout_direction = 1
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_banner")
+
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/MainPanel/MarginContainer/RootVBox/FridgeColdPanel"]
+layout_direction = 1
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 10
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/MainPanel/MarginContainer/RootVBox/FridgeColdPanel/MarginContainer"]
+layout_direction = 1
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="FridgeColdLabel" type="Label" parent="CenterContainer/MainPanel/MarginContainer/RootVBox/FridgeColdPanel/MarginContainer/HBoxContainer"]
+layout_direction = 1
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 16
+autowrap_mode = 3
+
+[node name="FridgeColdBar" type="ProgressBar" parent="CenterContainer/MainPanel/MarginContainer/RootVBox/FridgeColdPanel/MarginContainer/HBoxContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(220, 24)
+size_flags_vertical = 4
+max_value = 100.0
+value = 100.0
+show_percentage = false
+
+[node name="FridgeCriticalLabel" type="Label" parent="CenterContainer/MainPanel/MarginContainer/RootVBox/FridgeColdPanel/MarginContainer/HBoxContainer"]
+visible = false
+layout_direction = 1
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.35, 0.28, 1)
+theme_override_font_sizes/font_size = 16
+autowrap_mode = 3
+
+[node name="TrunkInfoPanel" type="PanelContainer" parent="CenterContainer/MainPanel/MarginContainer/RootVBox"]
+visible = false
+layout_direction = 1
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_subpanel")
+
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/MainPanel/MarginContainer/RootVBox/TrunkInfoPanel"]
+layout_direction = 1
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 10
+
+[node name="TrunkCapacityLabel" type="Label" parent="CenterContainer/MainPanel/MarginContainer/RootVBox/TrunkInfoPanel/MarginContainer"]
+layout_direction = 1
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 16
+autowrap_mode = 3
+
+[node name="ColumnsHBox" type="HBoxContainer" parent="CenterContainer/MainPanel/MarginContainer/RootVBox"]
+layout_direction = 1
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 18
+
+[node name="PlayerColumn" type="PanelContainer" parent="CenterContainer/MainPanel/MarginContainer/RootVBox/ColumnsHBox"]
+layout_direction = 1
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_subpanel")
+
+[node name="PlayerMargin" type="MarginContainer" parent="CenterContainer/MainPanel/MarginContainer/RootVBox/ColumnsHBox/PlayerColumn"]
+layout_direction = 1
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 14
+
+[node name="PlayerVBox" type="VBoxContainer" parent="CenterContainer/MainPanel/MarginContainer/RootVBox/ColumnsHBox/PlayerColumn/PlayerMargin"]
+layout_direction = 1
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="HandsHeaderRow" type="HBoxContainer" parent="CenterContainer/MainPanel/MarginContainer/RootVBox/ColumnsHBox/PlayerColumn/PlayerMargin/PlayerVBox"]
+layout_direction = 1
+layout_mode = 2
+
+[node name="HandsHeaderLabel" type="Label" parent="CenterContainer/MainPanel/MarginContainer/RootVBox/ColumnsHBox/PlayerColumn/PlayerMargin/PlayerVBox/HandsHeaderRow"]
+layout_direction = 1
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.95, 0.78, 0.42, 1)
+theme_override_font_sizes/font_size = 18
+autowrap_mode = 3
+
+[node name="HandsCountLabel" type="Label" parent="CenterContainer/MainPanel/MarginContainer/RootVBox/ColumnsHBox/PlayerColumn/PlayerMargin/PlayerVBox/HandsHeaderRow"]
+layout_direction = 1
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+autowrap_mode = 3
+
+[node name="HandsSlotContainer" type="VBoxContainer" parent="CenterContainer/MainPanel/MarginContainer/RootVBox/ColumnsHBox/PlayerColumn/PlayerMargin/PlayerVBox"]
+layout_direction = 1
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="PlayerSeparator" type="HSeparator" parent="CenterContainer/MainPanel/MarginContainer/RootVBox/ColumnsHBox/PlayerColumn/PlayerMargin/PlayerVBox"]
+layout_mode = 2
+
+[node name="PocketsHeaderRow" type="HBoxContainer" parent="CenterContainer/MainPanel/MarginContainer/RootVBox/ColumnsHBox/PlayerColumn/PlayerMargin/PlayerVBox"]
+layout_direction = 1
+layout_mode = 2
+
+[node name="PocketsHeaderLabel" type="Label" parent="CenterContainer/MainPanel/MarginContainer/RootVBox/ColumnsHBox/PlayerColumn/PlayerMargin/PlayerVBox/PocketsHeaderRow"]
+layout_direction = 1
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.95, 0.78, 0.42, 1)
+theme_override_font_sizes/font_size = 18
+autowrap_mode = 3
+
+[node name="PocketsCountLabel" type="Label" parent="CenterContainer/MainPanel/MarginContainer/RootVBox/ColumnsHBox/PlayerColumn/PlayerMargin/PlayerVBox/PocketsHeaderRow"]
+layout_direction = 1
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+autowrap_mode = 3
+
+[node name="PocketsScroll" type="ScrollContainer" parent="CenterContainer/MainPanel/MarginContainer/RootVBox/ColumnsHBox/PlayerColumn/PlayerMargin/PlayerVBox"]
+layout_direction = 1
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="PocketsList" type="VBoxContainer" parent="CenterContainer/MainPanel/MarginContainer/RootVBox/ColumnsHBox/PlayerColumn/PlayerMargin/PlayerVBox/PocketsScroll"]
+layout_direction = 1
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="ContainerColumn" type="PanelContainer" parent="CenterContainer/MainPanel/MarginContainer/RootVBox/ColumnsHBox"]
+layout_direction = 1
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_subpanel")
+
+[node name="ContainerMargin" type="MarginContainer" parent="CenterContainer/MainPanel/MarginContainer/RootVBox/ColumnsHBox/ContainerColumn"]
+layout_direction = 1
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 14
+
+[node name="ContainerVBox" type="VBoxContainer" parent="CenterContainer/MainPanel/MarginContainer/RootVBox/ColumnsHBox/ContainerColumn/ContainerMargin"]
+layout_direction = 1
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="ContainerHeaderLabel" type="Label" parent="CenterContainer/MainPanel/MarginContainer/RootVBox/ColumnsHBox/ContainerColumn/ContainerMargin/ContainerVBox"]
+layout_direction = 1
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.75, 0.88, 0.96, 1)
+theme_override_font_sizes/font_size = 18
+autowrap_mode = 3
+
+[node name="ContainerScroll" type="ScrollContainer" parent="CenterContainer/MainPanel/MarginContainer/RootVBox/ColumnsHBox/ContainerColumn/ContainerMargin/ContainerVBox"]
+layout_direction = 1
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="ContainerList" type="VBoxContainer" parent="CenterContainer/MainPanel/MarginContainer/RootVBox/ColumnsHBox/ContainerColumn/ContainerMargin/ContainerVBox/ContainerScroll"]
+layout_direction = 1
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="FeedbackLabel" type="Label" parent="CenterContainer/MainPanel/MarginContainer/RootVBox"]
+visible = false
+layout_direction = 1
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.45, 0.36, 1)
+theme_override_font_sizes/font_size = 15
+autowrap_mode = 3
