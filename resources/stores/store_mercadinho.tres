@@ -1,0 +1,95 @@
+[gd_resource type="Resource" script_class="StoreData" load_steps=23 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/store_data.gd" id="1_store_data"]
+[ext_resource type="Script" path="res://scripts/resources/store_item.gd" id="2_store_item"]
+[ext_resource type="Resource" path="res://resources/items/item_perishable_groceries.tres" id="3_perishable"]
+[ext_resource type="Resource" path="res://resources/items/item_crackers.tres" id="4_crackers"]
+[ext_resource type="Resource" path="res://resources/items/item_coffee_powder.tres" id="5_coffee"]
+[ext_resource type="Resource" path="res://resources/items/item_matches.tres" id="6_matches"]
+[ext_resource type="Resource" path="res://resources/items/item_battery_aa.tres" id="7_battery"]
+[ext_resource type="Resource" path="res://resources/items/item_candles_pack.tres" id="8_candles"]
+[ext_resource type="Resource" path="res://resources/items/item_rice_5kg.tres" id="9_rice"]
+[ext_resource type="Resource" path="res://resources/items/item_beans_5kg.tres" id="10_beans"]
+[ext_resource type="Resource" path="res://resources/items/item_canned_food.tres" id="11_canned"]
+[ext_resource type="Resource" path="res://resources/items/item_water_pack.tres" id="12_water_pack"]
+
+[sub_resource type="Resource" id="StoreItem_perishable"]
+script = ExtResource("2_store_item")
+item_data = ExtResource("3_perishable")
+price_brl = 42.0
+search_and_queue_time_minutes = 8
+weight_kg = 3.5
+
+[sub_resource type="Resource" id="StoreItem_crackers"]
+script = ExtResource("2_store_item")
+item_data = ExtResource("4_crackers")
+price_brl = 12.0
+search_and_queue_time_minutes = 5
+weight_kg = 0.8
+
+[sub_resource type="Resource" id="StoreItem_coffee"]
+script = ExtResource("2_store_item")
+item_data = ExtResource("5_coffee")
+price_brl = 22.0
+search_and_queue_time_minutes = 5
+weight_kg = 0.5
+
+[sub_resource type="Resource" id="StoreItem_matches"]
+script = ExtResource("2_store_item")
+item_data = ExtResource("6_matches")
+price_brl = 6.0
+search_and_queue_time_minutes = 5
+weight_kg = 0.2
+
+[sub_resource type="Resource" id="StoreItem_battery"]
+script = ExtResource("2_store_item")
+item_data = ExtResource("7_battery")
+price_brl = 18.0
+search_and_queue_time_minutes = 5
+weight_kg = 0.3
+
+[sub_resource type="Resource" id="StoreItem_candles"]
+script = ExtResource("2_store_item")
+item_data = ExtResource("8_candles")
+price_brl = 16.0
+search_and_queue_time_minutes = 6
+weight_kg = 1.0
+
+[sub_resource type="Resource" id="StoreItem_rice"]
+script = ExtResource("2_store_item")
+item_data = ExtResource("9_rice")
+price_brl = 34.0
+search_and_queue_time_minutes = 10
+weight_kg = 5.0
+
+[sub_resource type="Resource" id="StoreItem_beans"]
+script = ExtResource("2_store_item")
+item_data = ExtResource("10_beans")
+price_brl = 38.0
+search_and_queue_time_minutes = 10
+weight_kg = 5.0
+
+[sub_resource type="Resource" id="StoreItem_canned"]
+script = ExtResource("2_store_item")
+item_data = ExtResource("11_canned")
+price_brl = 18.0
+search_and_queue_time_minutes = 6
+weight_kg = 1.2
+
+[sub_resource type="Resource" id="StoreItem_water_pack"]
+script = ExtResource("2_store_item")
+item_data = ExtResource("12_water_pack")
+price_brl = 24.0
+search_and_queue_time_minutes = 10
+weight_kg = 9.0
+
+[resource]
+script = ExtResource("1_store_data")
+store_id = "store_mercadinho"
+store_name_key = "STORE_MERCADINHO_NAME"
+open_hour = 8
+open_minute = 0
+close_hour = 19
+close_minute = 0
+travel_time_minutes = 40
+catalog = Array[ExtResource("2_store_item")]([SubResource("StoreItem_perishable"), SubResource("StoreItem_crackers"), SubResource("StoreItem_coffee"), SubResource("StoreItem_matches"), SubResource("StoreItem_battery"), SubResource("StoreItem_candles"), SubResource("StoreItem_rice"), SubResource("StoreItem_beans"), SubResource("StoreItem_canned"), SubResource("StoreItem_water_pack")])

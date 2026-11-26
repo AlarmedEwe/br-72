@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="StoreData" load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/store_data.gd" id="1_store_data"]
+[ext_resource type="Script" path="res://scripts/resources/store_item.gd" id="2_store_item"]
+[ext_resource type="Resource" path="res://resources/items/item_bucket_15l.tres" id="3_bucket"]
+[ext_resource type="Resource" path="res://resources/items/item_black_tarp.tres" id="4_tarp"]
+[ext_resource type="Resource" path="res://resources/items/item_insulating_tape.tres" id="5_tape"]
+[ext_resource type="Resource" path="res://resources/items/item_tactical_flashlight.tres" id="6_flashlight"]
+
+[sub_resource type="Resource" id="StoreItem_bucket"]
+script = ExtResource("2_store_item")
+item_data = ExtResource("3_bucket")
+price_brl = 26.0
+search_and_queue_time_minutes = 10
+weight_kg = 2.0
+
+[sub_resource type="Resource" id="StoreItem_tarp"]
+script = ExtResource("2_store_item")
+item_data = ExtResource("4_tarp")
+price_brl = 48.0
+search_and_queue_time_minutes = 10
+weight_kg = 4.5
+
+[sub_resource type="Resource" id="StoreItem_tape"]
+script = ExtResource("2_store_item")
+item_data = ExtResource("5_tape")
+price_brl = 12.0
+search_and_queue_time_minutes = 10
+weight_kg = 0.3
+
+[sub_resource type="Resource" id="StoreItem_flashlight"]
+script = ExtResource("2_store_item")
+item_data = ExtResource("6_flashlight")
+price_brl = 65.0
+search_and_queue_time_minutes = 10
+weight_kg = 0.6
+
+[resource]
+script = ExtResource("1_store_data")
+store_id = "store_casa_do_campo"
+store_name_key = "STORE_CASA_DO_CAMPO_NAME"
+open_hour = 8
+open_minute = 0
+close_hour = 16
+close_minute = 30
+travel_time_minutes = 80
+catalog = Array[ExtResource("2_store_item")]([SubResource("StoreItem_bucket"), SubResource("StoreItem_tarp"), SubResource("StoreItem_tape"), SubResource("StoreItem_flashlight")])

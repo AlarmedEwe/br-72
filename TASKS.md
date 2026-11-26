@@ -161,7 +161,7 @@ flowchart LR
 *Objetivo: Implementar toda a espinha dorsal lógica do jogo em 6 trilhas simultâneas após `T0.2`, usando apenas contratos tipados e sinais (zero dependência de assets finais).*
 
 #### Trilha 2A — Tempo, Cronograma & Máquina de Estados (`AGENTE-TEMPO-EVENTOS`)
-- [ ] **T2A.1** `[MUST]` `[AGENTE-TEMPO-EVENTOS]` **Implementar `TimeManager.gd` (Escala D0 + 72h + Acelerações)**
+- [x] **T2A.1** `[MUST]` `[AGENTE-TEMPO-EVENTOS]` **Implementar `TimeManager.gd` (Escala D0 + 72h + Acelerações)**
   * **Dependências:** `T0.2`. *(Paralela a todas as trilhas 2B–2F e 3A–3C)*
   * **Escopo de Escrita:** `scripts/autoloads/time_manager.gd`
   * **Descrição:** Implementar simulação contínua conforme Seções 2.1 e 10.1 do GDD: `REAL_SECONDS_PER_GAME_HOUR = 25.0`, início D0 `07:00` (`D0_START_HOUR = 7`), gatilho da crise D1 `01:00` (`CRISIS_TRIGGER_HOUR = 25`), vitória D4 `01:00` (`TOTAL_GAME_HOURS = 97`). Suportar multiplicadores `1.0x` (ativo), `4.0x` (sofá), `8.0x` (cama), débito instantâneo (`advance_minutes_instant`), emissão garantida do sinal `hour_passed` via loop `while last_emitted_hour < total_hours` (inclusive em saltos rápidos), `day_phase_changed`, `crisis_started`, e formatação localizada `UI_CLOCK_D0` / `UI_CLOCK_ISOLATION` sem concatenação.
@@ -176,7 +176,7 @@ flowchart LR
   * **DoD (Aceite):** Todos os 18 eventos disparam no horário exato ou imediatamente após salto temporal que ultrapasse seu marco, sem pular nem duplicar eventos.
 
 #### Trilha 2B — Economia, Lojas & Logística do Dia 0 (`AGENTE-LOGISTICA-D0`)
-- [ ] **T2B.1** `[MUST]` `[AGENTE-LOGISTICA-D0]` **Criar Catálogo `.tres` de Itens e dos 5 Estabelecimentos Paulistas**
+- [x] **T2B.1** `[MUST]` `[AGENTE-LOGISTICA-D0]` **Criar Catálogo `.tres` de Itens e dos 5 Estabelecimentos Paulistas**
   * **Dependências:** `T0.2`. *(Paralela a todas as trilhas)*
   * **Escopo de Escrita:** `resources/items/*.tres`, `resources/stores/*.tres`
   * **Descrição:** Criar recursos `ItemData` (preenchendo `is_perishable`, `is_dry_food`, `temp_restore`, `fatigue_restore`, `special_tag`) e `StoreData`/`StoreItem` (com `open_minute`/`close_minute`) para os 5 comércios (Seção 3.2 do GDD):
@@ -195,7 +195,7 @@ flowchart LR
   * **DoD (Aceite):** Compra acima de `R$ 650,00`, acima de `100 kg`, fora do horário ou pós-01:00 é bloqueada com chave de erro localizada; confirmação debita tempo e dinheiro corretamente.
 
 #### Trilha 2C — Sobrevivência, Status Vitais & Sanidade (`AGENTE-SOBREVIVENCIA`)
-- [ ] **T2C.1** `[MUST]` `[AGENTE-SOBREVIVENCIA]` **Implementar `SurvivalVitals.gd` (Sede, Fome, Temp, Fadiga, Estresse & Ferimento)**
+- [x] **T2C.1** `[MUST]` `[AGENTE-SOBREVIVENCIA]` **Implementar `SurvivalVitals.gd` (Sede, Fome, Temp, Fadiga, Estresse & Ferimento)**
   * **Dependências:** `T0.2`. *(Paralela a todas as trilhas)*
   * **Escopo de Escrita:** `scripts/systems/survival_vitals.gd`
   * **Descrição:** Modelar os 5 atributos (`0.0` a `100.0`) e estado condicional de ferimento com as taxas da Seção 4 do GDD:
@@ -218,13 +218,13 @@ flowchart LR
 #### Trilha 2D — Utilidades Domésticas & Simulação Tátil (`AGENTE-UTILIDADES`)
 *Nota de Paralelismo: As 4 tarefas abaixo operam em arquivos separados e podem ser executadas por 1 agente sequencialmente ou por até 4 instâncias paralelas de `AGENTE-UTILIDADES`.*
 
-- [ ] **T2D.1** `[MUST]` `[AGENTE-UTILIDADES]` **Implementar Sistema Hídrico Doméstico (`water_system.gd`)**
+- [x] **T2D.1** `[MUST]` `[AGENTE-UTILIDADES]` **Implementar Sistema Hídrico Doméstico (`water_system.gd`)**
   * **Dependências:** `T0.2`.
   * **Escopo de Escrita:** `scripts/systems/water_system.gd`
   * **Descrição:** Simular o fluxo da Seção 5.1 utilizando `ContainerData` (`EMPTY`, `CLEAN_WATER`, `DIRTY_WATER`, `BOILED_WATER`): Rede Pública (corta D1 14:00) → `Caixa d'Água 500L` (`50 unidades`) → Torneiras Cozinha/Banheiro → Balde `15L` / Garrafão `20L` → `Filtro de Barro` (recebe até `8L` de `DIRTY_WATER` da chuva, filtra `1L` a cada `15s` reais para `CLEAN_WATER`). Incluir purificação via pastilhas de cloro (`PURIFIES_WATER`) e penalidade de náusea/vômito/perda severa de hidratação ao beber `DIRTY_WATER`.
   * **DoD (Aceite):** Torneiras puxam da caixa após D1 14:00 até zerar; filtro converte exatamente 1L/15s reais mesmo quando não está sendo observado diretamente.
 
-- [ ] **T2D.2** `[SHOULD]` `[AGENTE-UTILIDADES]` **Implementar Geladeira Térmica, Fogão P13 (c/ Regulador) & Rádio/Celular**
+- [x] **T2D.2** `[SHOULD]` `[AGENTE-UTILIDADES]` **Implementar Geladeira Térmica, Fogão P13 (c/ Regulador) & Rádio/Celular**
   * **Dependências:** `T0.2`.
   * **Escopo de Escrita:** `scripts/systems/fridge_system.gd`, `scripts/systems/gas_stove_system.gd`, `scripts/systems/comms_system.gd`
   * **Descrição:**
@@ -233,20 +233,20 @@ flowchart LR
     * `comms_system.gd`: Celular (sem sinal no D1, bateria zera na H18) e Rádio a Pilha (consome **Pilhas AA**, estações Defesa Civil / Musical, transmissões inconsistentes pós-H36).
   * **DoD (Aceite):** Penalidade de `-8%` por abertura de geladeira, troca de botijão/regulador, receitas e corte do celular/rádio validados por sinais.
 
-- [ ] **T2D.3** `[SHOULD]` `[AGENTE-UTILIDADES]` **Implementar Manutenção da Casa: Janelas, Vendaval, Goteira & Riscos (`house_hazard_system.gd`)**
+- [x] **T2D.3** `[SHOULD]` `[AGENTE-UTILIDADES]` **Implementar Manutenção da Casa: Janelas, Vendaval, Goteira & Riscos (`house_hazard_system.gd`)**
   * **Dependências:** `T0.2`.
   * **Escopo de Escrita:** `scripts/systems/house_hazard_system.gd`
   * **Descrição:** Controlar estado trancado/destrancado de janelas e portas (vendaval D1 22:00 notifica `LightingAndBatterySystem` para apagar velas em cômodos com janela destrancada e gera `+8%` estresse), risco de **Ferimento Leve** (`is_injured`) ao executar reparos no breu/fadiga crítica ou por vidro no vendaval, e evento de Goteira Severa na Sala (D3 18:00), exigindo posicionar balde (`ContainerData`) embaixo ou vedar com lona preta (`SEALS_LEAK` + fita isolante).
   * **DoD (Aceite):** Goteira não mitigada degrada conforto/alaga zona; balde captura `DIRTY_WATER` utilizável no filtro.
 
-- [ ] **T2D.4** `[MUST]` `[AGENTE-UTILIDADES]` **Implementar Sistema de Iluminação Doméstica, Velas & Lanterna (`lighting_battery_system.gd`)**
+- [x] **T2D.4** `[MUST]` `[AGENTE-UTILIDADES]` **Implementar Sistema de Iluminação Doméstica, Velas & Lanterna (`lighting_battery_system.gd`)**
   * **Dependências:** `T0.2`.
   * **Escopo de Escrita:** `scripts/systems/lighting_battery_system.gd`
   * **Descrição:** Gerenciar a iluminação por cômodo (`room_id`): rede elétrica ativa antes de D1 10:00, **velas acesas** por cômodo (consomem fósforo ao acender, duram **4h in-game** por unidade, apagam no vendaval se janela do cômodo estiver destrancada) e **Lanterna Tática** (liga/desliga no cômodo atual do jogador, consome bateria `0–100%` recarregável com **Pilhas AA** do bolso). Expor `is_room_lit(room_id: String) -> bool` e emitir `room_lighting_changed`, `candle_extinguished` e `flashlight_battery_changed`.
   * **DoD (Aceite):** `is_room_lit()` reflete em tempo real rede elétrica, velas queimando (4h) e lanterna ativa; `StressModifiers` e `WorldLightingController` consomem o estado sem lógica duplicada.
 
 #### Trilha 2E — Arquitetura de Localização (i18n) & Tema Multi-Alfabeto (`AGENTE-I18N`)
-- [ ] **T2E.1** `[MUST]` `[AGENTE-I18N]` **Criar `translations.csv` Mestre (`pt_BR`, `en`, `es`) & `LocalizationManager.gd`**
+- [x] **T2E.1** `[MUST]` `[AGENTE-I18N]` **Criar `translations.csv` Mestre (`pt_BR`, `en`, `es`) & `LocalizationManager.gd`**
   * **Dependências:** `T0.2`. *(Paralela a todas as trilhas)*
   * **Escopo de Escrita:** `localization/translations.csv`, `scripts/autoloads/localization_manager.gd`
   * **Descrição:**
@@ -264,13 +264,13 @@ flowchart LR
   * **DoD (Aceite):** `Theme` e `DiegeticDocumentViewer` testados com strings longas em Russo, Japonês, Hindi e Árabe simulados sem corte de linha.
 
 #### Trilha 2F — Áudio Core & Shaders de Sobrevivência (`AGENTE-AUDIO-VFX`)
-- [ ] **T2F.1** `[MUST]` `[AGENTE-AUDIO-VFX]` **Implementar `AudioManager.gd` & Estrutura de Buses (com Placeholders)**
+- [x] **T2F.1** `[MUST]` `[AGENTE-AUDIO-VFX]` **Implementar `AudioManager.gd` & Estrutura de Buses (com Placeholders)**
   * **Dependências:** `T0.2`. *(Paralela a todas as trilhas)*
   * **Escopo de Escrita:** `scripts/autoloads/audio_manager.gd`, `resources/audio/audio_bus_layout.tres`
   * **Descrição:** Configurar buses (`Master`, `Ambience`, `SFX`, `Radio`, `UI`), crossfade atmosférico de chuva/vento conforme intensidade dos eventos, canal de rádio com filtro passa-banda/estática e emissão de legendas traduzidas via `tr(subtitle_key)` sempre que falas/avisos da Defesa Civil ou vinhetas tocarem. Inicialmente usa streams gerados/silenciosos de placeholder até `T4.4`.
   * **DoD (Aceite):** Nenhuma chamada de áudio falha caso um asset ainda esteja em modo placeholder; legendas disparam corretamente.
 
-- [ ] **T2F.2** `[SHOULD]` `[AGENTE-AUDIO-VFX]` **Implementar Shaders Cel-Shading, Estado Crítico & Chuva (`GL Compatibility`)**
+- [x] **T2F.2** `[SHOULD]` `[AGENTE-AUDIO-VFX]` **Implementar Shaders Cel-Shading, Estado Crítico & Chuva (`GL Compatibility`)**
   * **Dependências:** `T0.2`.
   * **Escopo de Escrita:** `shaders/*.gdshader`, `shaders/cel_toon_base.tres`, `scripts/vfx/status_vfx_controller.gd`, `scenes/vfx/StatusVFXOverlay.tscn`
   * **Descrição:** Criar shaders compatíveis com `gl_compatibility` para:

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "item_tactical_flashlight"
+name_key = "ITEM_TACTICAL_FLASHLIGHT_NAME"
+desc_key = "ITEM_TACTICAL_FLASHLIGHT_DESC"
+is_heavy = false
+is_perishable = false
+is_dry_food = false
+hunger_restore = 0.0
+thirst_restore = 0.0
+temp_restore = 0.0
+fatigue_restore = 0.0
+stress_relief = 0.0
+max_durability = 100.0
+special_tag = "FLASHLIGHT"

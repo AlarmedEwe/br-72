@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="StoreData" load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/store_data.gd" id="1_store_data"]
+[ext_resource type="Script" path="res://scripts/resources/store_item.gd" id="2_store_item"]
+[ext_resource type="Resource" path="res://resources/items/item_gas_cylinder_p13.tres" id="3_gas_p13"]
+[ext_resource type="Resource" path="res://resources/items/item_water_gallon_20l.tres" id="4_gallon_20l"]
+[ext_resource type="Resource" path="res://resources/items/item_gas_regulator.tres" id="5_gas_regulator"]
+
+[sub_resource type="Resource" id="StoreItem_gas_p13"]
+script = ExtResource("2_store_item")
+item_data = ExtResource("3_gas_p13")
+price_brl = 125.0
+search_and_queue_time_minutes = 20
+weight_kg = 28.0
+
+[sub_resource type="Resource" id="StoreItem_gallon_20l"]
+script = ExtResource("2_store_item")
+item_data = ExtResource("4_gallon_20l")
+price_brl = 22.0
+search_and_queue_time_minutes = 15
+weight_kg = 21.0
+
+[sub_resource type="Resource" id="StoreItem_gas_regulator"]
+script = ExtResource("2_store_item")
+item_data = ExtResource("5_gas_regulator")
+price_brl = 45.0
+search_and_queue_time_minutes = 15
+weight_kg = 1.5
+
+[resource]
+script = ExtResource("1_store_data")
+store_id = "store_disk_gas"
+store_name_key = "STORE_DISK_GAS_NAME"
+open_hour = 8
+open_minute = 30
+close_hour = 17
+close_minute = 0
+travel_time_minutes = 60
+catalog = Array[ExtResource("2_store_item")]([SubResource("StoreItem_gas_p13"), SubResource("StoreItem_gallon_20l"), SubResource("StoreItem_gas_regulator")])

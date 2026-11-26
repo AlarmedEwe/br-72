@@ -1,0 +1,22 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://shaders/cel_toon.gdshader" id="1_cel_toon"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_cel_toon")
+shader_parameter/albedo_color = Color(1, 1, 1, 1)
+shader_parameter/uv1_scale = Vector2(1, 1)
+shader_parameter/uv1_offset = Vector2(0, 0)
+shader_parameter/band_shadow_threshold = 0.04
+shader_parameter/band_mid_threshold = 0.36
+shader_parameter/band_highlight_threshold = 0.72
+shader_parameter/band_smoothness = 0.025
+shader_parameter/shadow_band_level = 0.26
+shader_parameter/mid_band_level = 0.6
+shader_parameter/highlight_band_level = 1.0
+shader_parameter/shadow_tint = Color(0.68, 0.64, 0.76, 1)
+shader_parameter/rim_strength = 0.12
+shader_parameter/rim_threshold = 0.62
+shader_parameter/emission_color = Color(0, 0, 0, 1)
+shader_parameter/emission_energy = 0.0

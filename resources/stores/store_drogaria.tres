@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="StoreData" load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/store_data.gd" id="1_store_data"]
+[ext_resource type="Script" path="res://scripts/resources/store_item.gd" id="2_store_item"]
+[ext_resource type="Resource" path="res://resources/items/item_chlorine_tablets.tres" id="3_chlorine"]
+[ext_resource type="Resource" path="res://resources/items/item_calming_meds.tres" id="4_calming"]
+[ext_resource type="Resource" path="res://resources/items/item_bandages.tres" id="5_bandages"]
+
+[sub_resource type="Resource" id="StoreItem_chlorine"]
+script = ExtResource("2_store_item")
+item_data = ExtResource("3_chlorine")
+price_brl = 28.0
+search_and_queue_time_minutes = 10
+weight_kg = 0.2
+
+[sub_resource type="Resource" id="StoreItem_calming"]
+script = ExtResource("2_store_item")
+item_data = ExtResource("4_calming")
+price_brl = 55.0
+search_and_queue_time_minutes = 15
+weight_kg = 0.2
+
+[sub_resource type="Resource" id="StoreItem_bandages"]
+script = ExtResource("2_store_item")
+item_data = ExtResource("5_bandages")
+price_brl = 24.0
+search_and_queue_time_minutes = 10
+weight_kg = 0.4
+
+[resource]
+script = ExtResource("1_store_data")
+store_id = "store_drogaria"
+store_name_key = "STORE_DROGARIA_NAME"
+open_hour = 8
+open_minute = 0
+close_hour = 20
+close_minute = 0
+travel_time_minutes = 70
+catalog = Array[ExtResource("2_store_item")]([SubResource("StoreItem_chlorine"), SubResource("StoreItem_calming"), SubResource("StoreItem_bandages")])
